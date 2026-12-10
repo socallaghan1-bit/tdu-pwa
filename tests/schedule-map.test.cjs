@@ -64,7 +64,8 @@ function setup(day = 'All', data = events) {
     for (const name of [
         'escapeHTML', 'isValidCheckpointCoords', 'parseCoordinates', 'getEventCategoryColor',
         'getFilteredScheduleEvents', 'fitScheduleMapToBounds', 'getSafeExternalUrl', 'isRideWithGpsUrl',
-        'getSpectatorHub', 'buildSchedulePopup', 'updateScheduleMapMarkers'
+        'getSpectatorHub', 'formatEventDateRange', 'formatTimeRange', 'matchesCategoryFilter',
+        'buildSchedulePopup', 'updateScheduleMapMarkers'
     ]) loadFunction(context, name);
     return { context, map, markers, routes };
 }
@@ -76,7 +77,12 @@ test('schedule contains the retained stages and announcements with valid event f
         '2027-oceania-tt', '2027-oceania-rr', '2027-psl-sakickit-crit',
         '2027-auscycling-group-rides', '2027-oakley-carpark-climb',
         '2027-health-partners-family-ride', '2027-opening-concert',
-        '2027-gumeracha-festival', 'hub-the-road-pedla-2027'
+        '2027-gumeracha-festival', 'hub-the-road-pedla-2027',
+        '2027-pedla-ride-1-nortacute', '2027-pedla-ride-2-corkscrew',
+        '2027-pedla-ride-3-belair-2-beach', '2027-pedla-ride-4-llcc-lofty',
+        '2027-pedla-ride-5-beach-loop', '2027-pedla-quoc-tshirt-press',
+        '2027-pedla-speaker-dave-mckenzie', '2027-pedla-speaker-claudia-marcks',
+        '2027-pedla-speaker-quoc-pham', '2027-pedla-speaker-max-gawn', '2027-pedla-closing-party'
     ];
     assert.deepEqual(events.map((event) => event.id).sort(), expected.sort());
     const { context } = setup();
@@ -108,14 +114,14 @@ test('All Days shows only hubs and clears focused routes', () => {
 test('focused day includes typed checkpoints, finish, passes and route', () => {
     const { context, markers, routes, map } = setup('2027-01-20');
     context.updateScheduleMapMarkers();
-    assert.equal(markers.layers.length, 5);
+    assert.equal(markers.layers.length, 8);
     assert.equal(routes.layers.length, 1);
     assert.equal(routes.layers[0].points.length, 5);
     for (const type of ['kom', 'sprint', 'feed', 'finish']) {
         assert.ok(markers.layers.some((marker) => marker.options.icon.html.includes(`pin-${type}`)));
     }
     assert.ok(markers.layers[1].popup.includes('Passes: 10:51, 12:01, 13:11'));
-    assert.equal(map.bounds.length, 5);
+    assert.equal(map.bounds.length, 8);
 });
 
 test('untyped Stage 1 checkpoints retain KOM and sprint semantics', () => {
@@ -143,6 +149,75 @@ test('focused social event keeps its category and list popup without a race rout
     const concert = markers.layers.find((marker) => marker.eventId === '2027-opening-concert');
     assert.ok(concert.options.icon.html.includes('fa-beer-mug-empty'));
     assert.ok(concert.popup.includes('View in List'));
+});
+
+test('Pedla events filter by category and all days of the clubhouse, including map pins', () => {
+    const { context, markers } = setup('2027-01-21');
+    const ids = () => Array.from(context.getFilteredScheduleEvents(), (event) => event.id);
+    assert.ok(ids().includes('hub-the-road-pedla-2027'));
+    context.currentLumaFilter = '🚴 Group Rides';
+    assert.ok(ids().includes('2027-pedla-ride-3-belair-2-beach'));
+    assert.ok(!ids().includes('2027-pedla-speaker-quoc-pham'));
+    context.updateScheduleMapMarkers();
+    assert.ok(markers.layers.some((marker) => marker.eventId === '2027-pedla-ride-3-belair-2-beach'));
+    context.currentLumaFilter = '🍻 Beer/Social';
+    assert.ok(ids().includes('2027-pedla-speaker-quoc-pham'));
+    assert.ok(ids().includes('hub-the-road-pedla-2027'));
+    context.currentDayFilter = '2027-01-25';
+    assert.ok(!ids().includes('hub-the-road-pedla-2027'));
+    assert.equal(context.matchesCategoryFilter({ category: 'Bunchies' }, '🚴 Group Rides'), true);
+});
+
+test('Pedla clubhouse and ride popups show date, time range and labelled safe links', () => {
+    const { context, markers } = setup('2027-01-21');
+    context.updateScheduleMapMarkers();
+    const hub = markers.layers.find((marker) => marker.eventId === 'hub-the-road-pedla-2027');
+    assert.match(hub.popup, /2027-01-19 – 2027-01-24/);
+    assert.match(hub.popup, /06:30–18:00/);
+    assert.match(hub.popup, /Event Hub Details/);
+    const ride = markers.layers.find((marker) => marker.eventId === '2027-pedla-ride-3-belair-2-beach');
+    assert.match(ride.popup, /https:\/\/www\.strava\.com\//);
+    assert.match(ride.popup, /Strava Event/);
+    const unsafe = context.buildSchedulePopup({ route_url: 'javascript:alert(1)' }, { bg: '#000', label: 'Event' }, 'test');
+    assert.ok(!unsafe.includes('javascript:'));
+});
+
+test('Pedla cards use the modifier and show the hub date range and route label', () => {
+    const { context } = setup();
+    Object.assign(context, {
+        renderRideWithGpsLink: () => '', getEventRatingVibes: () => '',
+        getEventLocations: () => ({ start: '145 Franklin Street', finish: '', hasDistinctFinish: false }),
+        isEventCheckedIn: () => false, getStageMapCheckpoints: () => [],
+        getEventLifecycleStatus: () => ({ className: 'status-upcoming', label: 'UPCOMING' }),
+        getSponsorName: () => '', renderEventHighlights: () => '', renderEventSchedule: () => '',
+        renderStageGpxLink: () => ''
+    });
+    loadFunction(context, 'createEventCardHTML');
+    const hub = events.find((event) => event.id === 'hub-the-road-pedla-2027');
+    const card = context.createEventCardHTML(hub, hub.id, false);
+    assert.equal(events.filter((event) => event.id === hub.id).length, 1);
+    assert.equal(hub.location, '145 Franklin Street, Adelaide');
+    assert.match(card, /event-card--pedla/);
+    assert.match(card, /2027-01-19 – 2027-01-24/);
+    assert.match(card, /06:30 - 18:00/);
+    assert.match(card, /Event Hub Details/);
+    assert.match(context.createEventCardHTML({ id: 'other', title: 'THE ROAD' }, 'other', false), /event-card--pedla/);
+    assert.doesNotMatch(context.createEventCardHTML({ id: 'other', title: 'Other' }, 'other', false), /event-card--pedla/);
+});
+
+test('multi-day event lifecycle remains live through the last day', () => {
+    const { context } = setup();
+    context.Date = class extends Date {
+        constructor(...args) {
+            super(...(args.length ? args : [2027, 0, 21, 12, 0]));
+        }
+    };
+    context.timeToMinutes = (time) => time ? Number(time.slice(0, 2)) * 60 + Number(time.slice(3)) : null;
+    context.calculateEventEndTime = () => ({});
+    loadFunction(context, 'getEventLifecycleStatus');
+    const hub = events.find((event) => event.id === 'hub-the-road-pedla-2027');
+    assert.equal(context.getEventLifecycleStatus(hub).status, 'live');
+    assert.equal(context.getEventLifecycleStatus({ ...hub, end_date: '2027-01-20' }).status, 'finished');
 });
 
 test('Echelon Club hub pin links to the Oceania road race and its Ride with GPS route', () => {

@@ -216,6 +216,13 @@ function formatDate(dateStr) {
     return dateStr;
 }
 
+function formatEventDateRange(event) {
+    const start = formatDate(event.date);
+    return event.end_date && event.end_date > event.date
+        ? `${start} – ${formatDate(event.end_date)}`
+        : start;
+}
+
 function timeToMinutes(timeStr) {
     if (typeof timeStr !== 'string') return null;
     const match = timeStr.trim().match(/^(\d{1,2}):([0-5]\d)\s*(AM|PM)?$/i);
@@ -448,7 +455,7 @@ function isRideEvent(event) {
     if (isWatchEvent(event)) return false;
     const type = `${event.category || ''} ${getEventType(event)}`.toLowerCase();
     const tags = getEventTags(event);
-    return type.includes('ride') || tags.some((tag) => ['ride', 'group ride', 'gravel', 'participatory'].includes(tag));
+    return type.includes('ride') || type.includes('bunchies') || tags.some((tag) => ['ride', 'group ride', 'gravel', 'participatory'].includes(tag));
 }
 
 function isWatchEvent(event) {
@@ -1133,7 +1140,7 @@ function matchesCategoryFilter(event, filter) {
         return cat.includes('family') || type.includes('family') || tags.includes('family') || tags.includes('kids');
     }
     if (f.includes('group rides') || f.includes('ride')) {
-        return cat.includes('ride') || type.includes('ride') || tags.includes('ride');
+        return cat.includes('ride') || cat.includes('bunchies') || type.includes('ride') || tags.includes('ride');
     }
     if (f.includes('race') || f.includes('stages') || f.includes('stage')) {
         return cat.includes('stage') || type.includes('stage') || cat.includes('race') || tags.includes('race');
@@ -1149,7 +1156,7 @@ function getFilteredScheduleEvents() {
     }
 
     if (currentDayFilter !== 'All') {
-        displayEvents = displayEvents.filter((event) => event.date === currentDayFilter);
+        displayEvents = displayEvents.filter((event) => event.date <= currentDayFilter && (event.end_date || event.date) >= currentDayFilter);
     }
 
     if (currentLumaFilter !== 'All') {
@@ -2057,7 +2064,8 @@ function getEventLifecycleStatus(event) {
     const endMinutes = timeToMinutes(event.end_time) ?? (calculatedEnd.minutes ?? (startMinutes + 240));
 
     const startDate = new Date(year, month, day, Math.floor(startMinutes / 60), startMinutes % 60, 0);
-    const endDate = new Date(year, month, day, Math.floor(endMinutes / 60), endMinutes % 60, 0);
+    const endDateParts = String(event.end_date || event.date).split('-').map(Number);
+    const endDate = new Date(endDateParts[0], endDateParts[1] - 1, endDateParts[2], Math.floor(endMinutes / 60), endMinutes % 60, 0);
 
     if (now < startDate) {
         return { status: 'upcoming', label: '📅 UPCOMING', className: 'status-upcoming' };
@@ -2071,7 +2079,7 @@ function getEventLifecycleStatus(event) {
 function createEventCardHTML(event, eventId, isSaved) {
     const title = event.title || 'Untitled Event';
     const category = event.category || '';
-    const dateDisplay = formatDate(event.date);
+    const dateDisplay = formatEventDateRange(event);
     const startTime = event.start_time || '';
     const endTime = event.end_time || '';
     const description = event.description || '';
@@ -2108,10 +2116,11 @@ function createEventCardHTML(event, eventId, isSaved) {
     const checkpoints = getStageMapCheckpoints(event);
     const lifecycle = getEventLifecycleStatus(event);
     const isSponsored = event.is_sponsored === true;
+    const isPedla = /pedla/i.test(String(event.id || '')) || /the road/i.test(title);
     const sponsorName = getSponsorName(event);
 
     return `
-        <div class="card event-card ${isSponsored ? 'sponsored-card' : ''}" id="event-${eventId}">
+        <div class="card event-card ${isSponsored ? 'sponsored-card' : ''} ${isPedla ? 'event-card--pedla' : ''}" id="event-${eventId}">
             <div class="event-badges">
                 ${isSponsored ? `<span class="tag sponsor-tag"><i class="fas fa-bullhorn"></i> ${escapeHTML(sponsorName || 'SPONSORED')}</span>` : ''}
                 <span class="lifecycle-badge ${lifecycle.className}">${lifecycle.label}</span>
@@ -2152,7 +2161,7 @@ function createEventCardHTML(event, eventId, isSaved) {
                 <div class="secondary-actions-grid">
                     ${primaryLocation ? `<a href="${primaryMapLink}" target="_blank" rel="noopener" class="btn btn-secondary-action" onclick="trackEventAction('open_start_map', '${escapeHTML(eventId)}')"><i class="fas fa-directions" aria-hidden="true"></i> ${hasDistinctFinish ? 'Start Directions' : 'Directions'}</a>` : ''}
                     ${hasDistinctFinish ? `<a href="${finishMapLink}" target="_blank" rel="noopener" class="btn btn-secondary-action" onclick="trackEventAction('open_finish_map', '${escapeHTML(eventId)}')"><i class="fas fa-flag-checkered" aria-hidden="true"></i> Finish Map</a>` : ''}
-                    ${routeUrl && !rideWithGpsLink ? `<a href="${escapeHTML(routeUrl)}" target="_blank" rel="noopener" class="btn btn-secondary-action" onclick="trackEventAction('open_route_link', '${escapeHTML(eventId)}')"><i class="fas fa-route" aria-hidden="true"></i> Route Details</a>` : ''}
+                    ${routeUrl && !rideWithGpsLink ? `<a href="${escapeHTML(routeUrl)}" target="_blank" rel="noopener" class="btn btn-secondary-action" onclick="trackEventAction('open_route_link', '${escapeHTML(eventId)}')"><i class="fas fa-route" aria-hidden="true"></i> ${escapeHTML(event.route_label || 'Route Details')}</a>` : ''}
                     ${renderStageGpxLink(event, eventId)}
                     ${checkpoints.length ? `<button type="button" class="btn btn-secondary-action" onclick="openStageMap('${escapeHTML(eventId)}')"><i class="fas fa-chart-line" aria-hidden="true"></i> Checkpoints</button>` : ''}
                     <button type="button" class="btn btn-secondary-action" onclick="exportStageToCalendar('${escapeHTML(eventId)}')"><i class="far fa-calendar-plus" aria-hidden="true"></i> Add to Calendar</button>
@@ -2404,7 +2413,7 @@ function getSpectatorHub(event) {
 }
 
 function buildSchedulePopup(event, meta, eventId) {
-    const startTime = event.start_time ? formatTime(event.start_time) : '';
+    const timeRange = formatTimeRange(event.start_time, event.end_time);
     const loc = event.location || event.finish_location || 'Adelaide';
     const hub = getSpectatorHub(event);
     const routeUrl = getSafeExternalUrl(event.route_url);
@@ -2413,12 +2422,13 @@ function buildSchedulePopup(event, meta, eventId) {
             <div class="popup-tag" style="background:${meta.bg}20; color:${meta.bg};">${escapeHTML(meta.label)}</div>
             <h4 class="popup-title">${escapeHTML(event.title || 'Event')}</h4>
             <div class="popup-meta">
-                ${event.date ? `<span><i class="far fa-calendar"></i> ${formatDate(event.date)}</span>` : ''}
-                ${startTime ? `<span><i class="far fa-clock"></i> ${startTime}</span>` : ''}
+                ${event.date ? `<span><i class="far fa-calendar"></i> ${escapeHTML(formatEventDateRange(event))}</span>` : ''}
+                ${timeRange ? `<span><i class="far fa-clock"></i> ${escapeHTML(timeRange)}</span>` : ''}
                 <span><i class="fas fa-location-dot"></i> ${escapeHTML(loc)}</span>
                 ${hub ? `<span><i class="fas fa-champagne-glasses"></i> Hub: ${escapeHTML(hub.name)}</span>` : ''}
             </div>
             ${isRideWithGpsUrl(routeUrl) ? `<a href="${escapeHTML(routeUrl)}" target="_blank" rel="noopener" class="popup-btn popup-btn-rwgps"><i class="fas fa-route"></i> View Route on Ride with GPS</a>` : ''}
+            ${routeUrl && !isRideWithGpsUrl(routeUrl) ? `<a href="${escapeHTML(routeUrl)}" target="_blank" rel="noopener" class="popup-btn popup-btn-rwgps"><i class="fas fa-route"></i> ${escapeHTML(event.route_label || 'Route Details')}</a>` : ''}
             <button type="button" class="btn btn-primary popup-action-btn" onclick="focusEventFromMap('${escapeHTML(eventId)}')">
                 <i class="fas fa-arrow-down"></i> View in List
             </button>
