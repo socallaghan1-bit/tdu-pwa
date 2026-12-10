@@ -977,6 +977,8 @@
   }
 ,
   {
+    ,
+  {
     "id": "hub-the-road-pedla-2027",
     "title": "THE ROAD: Pedla x Colnago x QUOC Clubhouse",
     "name": "THE ROAD: Pedla x Colnago x QUOC Clubhouse",
@@ -1008,8 +1010,8 @@
   },
   {
     "id": "2027-pedla-ride-1-nortacute",
-    "title": "THE ROAD Ride 1: NORTACUTE (Led by Mood)",
-    "category": "Community Rides",
+    "title": "Pedla x THE ROAD Ride 1: NORTACUTE (Led by Mood)",
+    "category": "Bunchies",
     "type": "Participation Ride",
     "date": "2027-01-19",
     "start_time": "07:00",
@@ -1026,13 +1028,12 @@
       "participation",
       "group-rides",
       "coffee",
-      "hills",
-      "social"
+      "hills"
     ]
   },
   {
     "id": "2027-pedla-quoc-tshirt-press",
-    "title": "THE ROAD: Quoc T-Shirt Press",
+    "title": "Pedla x THE ROAD: Quoc T-Shirt Press",
     "category": "Social",
     "type": "Social",
     "date": "2027-01-19",
@@ -1053,7 +1054,7 @@
   },
   {
     "id": "2027-pedla-speaker-dave-mckenzie",
-    "title": "THE ROAD Speaker: Dave McKenzie",
+    "title": "Pedla x THE ROAD Speaker: Dave McKenzie",
     "category": "Social",
     "type": "Social",
     "date": "2027-01-19",
@@ -1076,8 +1077,8 @@
   },
   {
     "id": "2027-pedla-ride-2-corkscrew",
-    "title": "THE ROAD Ride 2: CORKSCREW (Supported by She Peaks)",
-    "category": "Community Rides",
+    "title": "Pedla x THE ROAD Ride 2: CORKSCREW (Supported by She Peaks)",
+    "category": "Bunchies",
     "type": "Participation Ride",
     "date": "2027-01-20",
     "start_time": "07:00",
@@ -1100,7 +1101,7 @@
   },
   {
     "id": "2027-pedla-speaker-claudia-marcks",
-    "title": "THE ROAD Speaker: Claudia Marcks",
+    "title": "Pedla x THE ROAD Speaker: Claudia Marcks",
     "category": "Social",
     "type": "Social",
     "date": "2027-01-20",
@@ -1123,8 +1124,8 @@
   },
   {
     "id": "2027-pedla-ride-3-belair-2-beach",
-    "title": "THE ROAD Ride 3: BELAIR 2 BEACH (Supported by Quoc)",
-    "category": "Community Rides",
+    "title": "Pedla x THE ROAD Ride 3: BELAIR 2 BEACH (Supported by Quoc)",
+    "category": "Bunchies",
     "type": "Participation Ride",
     "date": "2027-01-21",
     "start_time": "07:00",
@@ -1148,7 +1149,7 @@
   },
   {
     "id": "2027-pedla-speaker-quoc-pham",
-    "title": "THE ROAD Speaker: Quoc Pham Q&A",
+    "title": "Pedla x THE ROAD Speaker: Quoc Pham Q&A",
     "category": "Social",
     "type": "Social",
     "date": "2027-01-21",
@@ -1169,8 +1170,32 @@
     ]
   },
   {
+    "id": "2027-pedla-ride-4-llcc-lofty",
+    "title": "Pedla x THE ROAD Ride 4: LLCC LOFTY (Pedla Local Loops)",
+    "category": "Bunchies",
+    "type": "Participation Ride",
+    "date": "2027-01-22",
+    "start_time": "07:00",
+    "end_time": "09:40",
+    "status": "scheduled",
+    "location": "145 Franklin Street, Adelaide",
+    "coords": "-34.9277,138.5947",
+    "description": "Pedla Local Loops // Social pace, one long climb up Mount Lofty (45.9 km • 813 m elevation). Meet 7:00 AM at THE ROAD Pop-Up, roll out at 7:30 AM.",
+    "route_url": "https://www.strava.com/clubs/221216/group_events/3565895330927872886/occurrences/FQIW7K3woqO6zfxiHBTWHxQCFCwUDhQAFAAAHBaA9Yif52gAAA==",
+    "route_label": "Strava Event",
+    "external_link": "https://www.strava.com/clubs/221216/group_events/3565895330927872886/occurrences/FQIW7K3woqO6zfxiHBTWHxQCFCwUDhQAFAAAHBaA9Yif52gAAA==",
+    "tags": [
+      "ride",
+      "participation",
+      "group-rides",
+      "climbing",
+      "hills",
+      "coffee"
+    ]
+  },
+  {
     "id": "2027-pedla-speaker-max-gawn",
-    "title": "THE ROAD Speaker: Max Gawn Q&A",
+    "title": "Pedla x THE ROAD Speaker: Max Gawn Q&A",
     "category": "Social",
     "type": "Social",
     "date": "2027-01-22",
@@ -1193,8 +1218,8 @@
   },
   {
     "id": "2027-pedla-ride-5-beach-loop",
-    "title": "THE ROAD Ride 5: BEACH LOOP (Supported by Mood)",
-    "category": "Community Rides",
+    "title": "Pedla x THE ROAD Ride 5: BEACH LOOP (Supported by Mood)",
+    "category": "Bunchies",
     "type": "Participation Ride",
     "date": "2027-01-23",
     "start_time": "07:00",
@@ -1202,7 +1227,7 @@
     "status": "scheduled",
     "location": "145 Franklin Street, Adelaide",
     "coords": "-34.9277,138.5947",
-    "description": "Closing Ride supported by Mood // Mostly flat, tranquillo pace (41.7 km • 96 m elevation). Meet 7:00 AM at THE ROAD Pop-Up, roll out at 7:30 AM.",
+    "description": "Closing Ride supported by Mood // Flat & fast coastal loop (41.7 km • 96 m elevation). Meet 7:00 AM at THE ROAD Pop-Up, roll out at 7:30 AM.",
     "route_url": "https://www.strava.com/clubs/221216/group_events/3565895858506414652/occurrences/FQIW-Oj9hP7YzfxiHBTWHxQCFC4UDhQAFAAAHBaA5bvx52gAAA==",
     "route_label": "Strava Event",
     "external_link": "https://www.strava.com/clubs/221216/group_events/3565895858506414652/occurrences/FQIW-Oj9hP7YzfxiHBTWHxQCFC4UDhQAFAAAHBaA5bvx52gAAA==",
@@ -1211,13 +1236,14 @@
       "participation",
       "group-rides",
       "coastal",
-      "coffee",
-      "social"
+      "flat",
+      "fast",
+      "coffee"
     ]
   },
   {
     "id": "2027-pedla-closing-party",
-    "title": "THE ROAD: Pop-Up Closing Party",
+    "title": "Pedla x THE ROAD: Pop-Up Closing Party",
     "category": "Social",
     "type": "Social",
     "date": "2027-01-23",
@@ -1239,4 +1265,3 @@
       "city"
     ]
   }
-]
