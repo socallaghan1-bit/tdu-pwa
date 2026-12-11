@@ -2628,3 +2628,318 @@ header {
     outline: 2px solid #f26522;
     outline-offset: 2px;
 }
+
+/* Editorial surfaces and typography */
+:root {
+    --primary: #E85D04;
+    --primary-dark: #9c3c00;
+    --bg-color: #F1EFE9;
+    --card-bg: #FAF9F6;
+    --text-dark: #17191c;
+    --text-light: #5b5c5b;
+    --border: #d7d4cb;
+    --heading-font: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+}
+
+body, button, input, textarea, select {
+    font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3, h4, .section-title, .map-toolbar-title,
+.event-stat strong, .passport-stats-pill {
+    font-family: var(--heading-font);
+}
+
+button, input, textarea, select {
+    font-family: inherit;
+}
+
+header {
+    height: 66px;
+    background: #0E1014 !important;
+    border-bottom: 2px solid var(--primary);
+    box-shadow: none;
+}
+
+.header-brand h1 {
+    font-size: 1.65rem;
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+}
+
+.header-subtitle {
+    font-size: 0.58rem;
+    letter-spacing: 0.16em;
+    margin-top: 5px;
+}
+
+.header-icon-btn {
+    background: transparent;
+    border-color: #55595f;
+}
+
+.hero {
+    background: #0E1014;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 48px max(20px, calc((100% - 570px) / 2)) 40px;
+    text-align: left;
+    border-bottom: 4px solid var(--primary);
+}
+
+.hero::before {
+    content: 'THE ADELAIDE CYCLING GUIDE / 2027';
+    display: block;
+    color: #ff9a59;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    margin-bottom: 14px;
+}
+
+.hero h2 {
+    font-size: clamp(2.6rem, 8vw, 4.5rem);
+    text-transform: uppercase;
+    line-height: 0.95;
+    max-width: 13ch;
+}
+
+.hero p {
+    margin: 14px 0 0;
+    max-width: 42ch;
+    color: #e4e1da;
+}
+
+.home-container {
+    max-width: 650px;
+    padding: 22px 18px;
+}
+
+.section-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 7px;
+}
+
+.weather-widget, .guide-panel, .action-card, .recommendation-card,
+.featured-card, .placeholder-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+.weather-widget { border-left: 3px solid var(--primary); }
+.guide-panel { padding: 18px; }
+.home-grid { gap: 8px; }
+.action-card { text-align: left; min-height: 132px; }
+.action-card i { font-size: 1.2rem; margin-bottom: 14px; }
+.action-card h3 { font-size: 1.3rem; text-transform: uppercase; }
+.primary-card { background: #20232a; color: #fff; }
+.primary-card h3 { font-size: 1.45rem; }
+.primary-card i { color: #ff9a59; }
+.guide-launch-btn, .floating-view-toggle { background: var(--primary); color: #0E1014; box-shadow: none; }
+.choice-btn { background: var(--card-bg); color: var(--text-dark); border-radius: 4px; }
+.choice-btn.active { background: #fff0e6; color: #853400; }
+.recommendation-card p, .placeholder-card { color: var(--text-light); }
+
+.filter-wrapper {
+    background: rgba(250, 249, 246, 0.94);
+    top: 66px;
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: none;
+}
+
+.search-box-wrapper {
+    background: var(--card-bg);
+    border-radius: 4px;
+    box-shadow: none;
+    margin-bottom: 2px;
+}
+
+.filter-label { letter-spacing: 0.1em; }
+.luma-pill, .filter-btn {
+    background: transparent;
+    color: var(--text-dark);
+    border-color: var(--border);
+    box-shadow: none;
+}
+
+.luma-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    padding: 7px 12px;
+}
+
+.luma-pill svg, .ui-icon {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.luma-pill.active, .filter-btn.active {
+    background: #0E1014;
+    border-color: #0E1014;
+    color: #fff;
+    box-shadow: none;
+    transform: none;
+}
+
+.map-toolbar, .map-legend, .bottom-nav {
+    background: var(--card-bg);
+    color: var(--text-dark);
+    box-shadow: none;
+}
+
+.event-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: none;
+    padding: 18px;
+    margin-bottom: 10px;
+}
+
+.event-card--pedla {
+    border-left: 4px solid #192CE0;
+    background-image: linear-gradient(rgba(25, 44, 224, 0.035), rgba(25, 44, 224, 0.035));
+}
+
+.event-date-line {
+    color: var(--primary-dark);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.event-date-line span { opacity: 0.45; padding: 0 3px; }
+.event-card--pedla .event-date-line { color: #192CE0; }
+.event-badges { gap: 6px; margin-bottom: 10px; }
+.event-badges .tag, .event-badges .lifecycle-badge { margin: 0; }
+.event-badges .tag { background: #f0e2d7; color: #783006; }
+.event-card--pedla .event-badges .tag { background: #192CE0; color: #FFFFFF; }
+.event-card h3 {
+    font-size: clamp(1.55rem, 4vw, 1.9rem);
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    margin: 0 0 12px;
+    padding-right: 0;
+    text-transform: uppercase;
+}
+
+.event-meta {
+    flex-direction: row;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    padding: 10px 0;
+    margin-bottom: 10px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.77rem;
+}
+
+.event-stat strong { color: var(--text-dark); font-size: 1.05rem; }
+.event-weather { color: var(--text-light); font-weight: 500; }
+.event-desc { color: var(--text-light); line-height: 1.55; }
+.fav-btn {
+    gap: 5px;
+    color: var(--text-dark);
+    border: 1px solid var(--border) !important;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+.fav-btn.saved { color: var(--text-dark) !important; }
+.fav-btn.saved svg { fill: currentColor; }
+.event-card--pedla .fav-btn.saved { color: #192CE0 !important; }
+.card-primary-actions { flex-wrap: wrap; }
+.card-primary-actions .btn { flex: 1 1 auto; border-radius: 999px; min-height: 38px; }
+.btn-route-link { background: transparent; color: var(--text-dark); }
+.event-card--pedla .btn-route-link { border-color: #192CE0; color: #192CE0; }
+.event-card--pedla .btn-route-link:hover { background: #192CE0; color: #fff; }
+.btn-rwgps { border-radius: 999px; }
+.card-details-toggle { border-color: var(--border); }
+.secondary-actions-grid .btn { border-radius: 999px; }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: #0E1014; }
+.btn-primary:hover { background: #c94f00; border-color: #c94f00; color: #fff; }
+.sponsor-showcase-card, .sponsored-card { background: var(--card-bg) !important; box-shadow: none !important; }
+.sponsor-showcase-card .event-title { color: var(--text-dark); }
+.sponsor-showcase-card .event-desc { color: var(--text-light); }
+.sponsored-card.event-card--pedla { border-color: #192CE0 !important; }
+
+.modal-card, .drawer-content {
+    background: var(--card-bg);
+    color: var(--text-dark);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.modal-sub { color: var(--text-light); }
+.modal-card { animation: editorial-modal-in 0.22s ease-out; }
+@keyframes editorial-modal-in {
+    from { transform: translateY(12px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.drawer-content { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #0E1014;
+        --card-bg: #191c21;
+        --text-dark: #f4f2eb;
+        --text-light: #c1c0bb;
+        --border: #3a3d42;
+        --primary-dark: #ff9a59;
+    }
+
+    .filter-wrapper { background: rgba(14, 16, 20, 0.94); }
+    .luma-pill.active, .filter-btn.active { background: #f4f2eb; border-color: #f4f2eb; color: #0E1014; }
+    .luma-pill:hover { background: #33363c; color: #fff; }
+    .choice-btn.active { background: #39271e; color: #ffb387; }
+    .event-badges .tag { background: #4a2d1d; color: #ffd3b8; }
+    .event-card--pedla { background-color: #141a38; border-color: #7280ff; border-left-color: #7280ff; }
+    .event-card--pedla .event-date-line { color: #aab4ff; }
+    .event-card--pedla .fav-btn.saved { color: #aab4ff !important; }
+    .event-card--pedla .btn-route-link { border-color: #aab4ff; color: #d6dcff; }
+    .event-card--pedla .btn-route-link:hover { background: #192CE0; color: #fff; }
+    .event-card.highlighted { animation: none; }
+    .event-highlight strong, .event-schedule-title { color: #17191c; }
+    .event-schedule-title { background: #eeece5; }
+    .event-schedule-table { background: #FAF9F6; }
+    .event-schedule-table tbody th { color: #17191c; }
+    .event-schedule-table thead th, .event-schedule-distance, .btn-rwgps-label { color: #555; }
+    .details-summary-btn { color: #c1c0bb; }
+    .details-summary-btn:hover { background: #33363c; color: #fff; }
+    .modal-sub, .recommendation-card p, .placeholder-card { color: var(--text-light); }
+    .insight-card.suggestion { color: #17191c; }
+}
+
+@media (max-width: 899px) {
+    #events-container { padding: 12px; }
+    .event-card { padding: 16px; }
+}
+
+@media (min-width: 900px) {
+    .schedule-feed-col { min-height: calc(100vh - 66px); }
+    .schedule-map-col { top: 66px; height: calc(100vh - 66px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal-card { animation: none; }
+    .drawer-overlay, .drawer-content { transition: none; }
+}

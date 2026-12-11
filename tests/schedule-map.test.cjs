@@ -192,6 +192,7 @@ test('Pedla cards use the modifier and show the hub date range and route label',
         getSponsorName: () => '', renderEventHighlights: () => '', renderEventSchedule: () => '',
         renderStageGpxLink: () => ''
     });
+    loadFunction(context, 'renderSaveButtonContent');
     loadFunction(context, 'createEventCardHTML');
     const hub = events.find((event) => event.id === 'hub-the-road-pedla-2027');
     const card = context.createEventCardHTML(hub, hub.id, false);
@@ -201,6 +202,16 @@ test('Pedla cards use the modifier and show the hub date range and route label',
     assert.match(card, /2027-01-19 – 2027-01-24/);
     assert.match(card, /06:30 - 18:00/);
     assert.match(card, /Event Hub Details/);
+    assert.ok(card.indexOf('Event Hub Details') < card.indexOf('card-details-toggle'));
+    const stats = context.createEventCardHTML({
+        id: 'stats', title: 'Ride', start_time: '07:00', end_time: '09:00',
+        distance_km: 55.7, elevation_m: 546, route_url: 'https://example.com/route',
+        route_label: 'Route <details>'
+    }, 'stats', false);
+    assert.match(stats, /<strong>55\.7<\/strong> km/);
+    assert.match(stats, /<strong>546<\/strong> m elevation/);
+    assert.match(stats, /Route &lt;details&gt;/);
+    assert.doesNotMatch(context.createEventCardHTML({ id: 'other', title: 'Other' }, 'other', false), /event-stat/);
     assert.match(context.createEventCardHTML({ id: 'other', title: 'THE ROAD' }, 'other', false), /event-card--pedla/);
     assert.doesNotMatch(context.createEventCardHTML({ id: 'other', title: 'Other' }, 'other', false), /event-card--pedla/);
 });

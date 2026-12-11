@@ -61,6 +61,6 @@ test('download link uses the HTML5 download attribute with a safe filename', () 
     assert.match(html, /href="\.\/routes\/stage-1\.gpx"/);
     assert.match(html, /download="TDU-2027-[A-Za-z0-9-]+\.gpx"/);
     assert.match(html, /class="[^"]*btn-gpx/);
-    assert.match(html, /⬇️ Download GPX \(Garmin \/ Wahoo\)/);
+    assert.match(html, /<svg[^>]*>[\s\S]*<\/svg> Download GPX \(Garmin \/ Wahoo\)/);
     assert.equal(ctx.renderStageGpxLink({ title: 'No route' }, 'x'), '');
 });

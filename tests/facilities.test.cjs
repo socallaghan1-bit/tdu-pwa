@@ -80,3 +80,47 @@ test('service worker precaches facilities.json', () => {
     assert.match(sw, /'\.\/facilities\.json'/);
     assert.match(sw, /CACHE_NAME = 'mytdu-cache-v\d+'/);
 });
+
+test('service worker serves cached event data offline and caches Google Fonts', async () => {
+    const handlers = {};
+    const cachedData = { source: 'offline events' };
+    const fontResponse = { ok: true, type: 'cors', clone() { return this; } };
+    const entries = new Map([['./events.json', cachedData]]);
+    const pending = [];
+    const context = vm.createContext({
+        URL,
+        self: {
+            location: { origin: 'https://example.test' },
+            registration: { scope: 'https://example.test/' },
+            addEventListener(type, handler) { handlers[type] = handler; }
+        },
+        caches: {
+            async match(request) { return entries.get(typeof request === 'string' ? request : request.url); },
+            async open() {
+                return {
+                    async put(request, response) { entries.set(typeof request === 'string' ? request : request.url, response); },
+                    async keys() { return []; }
+                };
+            }
+        },
+        async fetch(request) {
+            if (request.url.includes('events.json')) throw new Error('offline');
+            return fontResponse;
+        }
+    });
+    vm.runInContext(fs.readFileSync(path.join(root, 'service-worker.js'), 'utf8'), context);
+    async function request(url) {
+        let response;
+        handlers.fetch({
+            request: { method: 'GET', url },
+            respondWith(value) { response = value; },
+            waitUntil(value) { pending.push(value); }
+        });
+        return response;
+    }
+    assert.equal(await request('https://example.test/events.json'), cachedData);
+    const fontUrl = 'https://fonts.gstatic.com/s/barlowcondensed/font.woff2';
+    assert.equal(await request(fontUrl), fontResponse);
+    await Promise.all(pending);
+    assert.equal(entries.get(fontUrl), fontResponse);
+});

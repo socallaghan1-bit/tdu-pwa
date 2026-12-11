@@ -1,8 +1,9 @@
-const CACHE_NAME = 'mytdu-cache-v23'; // Bumped cache version to ensure immediate update
+const CACHE_NAME = 'mytdu-cache-v26'; // Bumped cache version to ensure immediate update
 // CDNJS assets are version-pinned in their URLs, so they live in their own cache that survives app updates.
 const CDN_CACHE_NAME = 'tdu-cdnjs-v1';
 const CDN_CACHE_MAX_ENTRIES = 60;
 const CDNJS_ORIGIN = 'https://cdnjs.cloudflare.com';
+const FONT_ORIGINS = ['https://fonts.googleapis.com', 'https://fonts.gstatic.com'];
 const KEEP_CACHES = [CACHE_NAME, CDN_CACHE_NAME];
 const NETWORK_FIRST_DATA = ['./events.json', './facilities.json'];
 // Stage GPX files are precached for roadside offline downloads but refreshed network-first when traces are updated.
@@ -69,7 +70,7 @@ self.addEventListener('fetch', (event) => {
 
     const requestUrl = new URL(event.request.url);
 
-    if (requestUrl.origin === CDNJS_ORIGIN) {
+    if (requestUrl.origin === CDNJS_ORIGIN || FONT_ORIGINS.includes(requestUrl.origin)) {
         event.respondWith(cdnCacheFirst(event));
         return;
     }

@@ -1378,7 +1378,7 @@ function getGpxDownloadName(event) {
 function renderStageGpxLink(event, eventId, extraClass = '') {
     const gpxUrl = getStageGpxUrl(event);
     if (!gpxUrl) return '';
-    return `<a href="${escapeHTML(gpxUrl)}" download="${escapeHTML(getGpxDownloadName(event))}" class="btn btn-secondary-action btn-gpx ${extraClass}" onclick="trackEventAction('download_gpx', '${escapeHTML(eventId)}')">⬇️ Download GPX (Garmin / Wahoo)</a>`;
+    return `<a href="${escapeHTML(gpxUrl)}" download="${escapeHTML(getGpxDownloadName(event))}" class="btn btn-secondary-action btn-gpx ${extraClass}" onclick="trackEventAction('download_gpx', '${escapeHTML(eventId)}')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg> Download GPX (Garmin / Wahoo)</a>`;
 }
 
 function getSafeExternalUrl(value) {
@@ -1715,8 +1715,8 @@ function renderInsightRouteActions(route) {
                     data-dest-name="${escapeHTML(route.destName)}"
                     data-dest-coords="${escapeHTML(route.destCoords)}"
                     onclick="downloadTransferGPX(this.dataset.originName, this.dataset.originCoords, this.dataset.destName, this.dataset.destCoords)"
-                >📥 Download GPX</button>
-                <a class="btn-brouter" href="${escapeHTML(route.brouterUrl)}" target="_blank" rel="noopener noreferrer">🚴 Open in BRouter</a>
+                ><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></svg> Download GPX</button>
+                <a class="btn-brouter" href="${escapeHTML(route.brouterUrl)}" target="_blank" rel="noopener noreferrer"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg> Open in BRouter</a>
             </div>`;
 }
 
@@ -1742,7 +1742,7 @@ function renderItineraryInsights(insights) {
         const parts = [];
         if (warnings) parts.push(`${warnings} schedule ${warnings === 1 ? 'conflict' : 'conflicts'}`);
         if (suggestions) parts.push(`${suggestions} transfer ${suggestions === 1 ? 'tip' : 'tips'}`);
-        summary.textContent = parts.length ? `⚡ ${parts.join(' • ')}` : '⚡ Insights available';
+        summary.textContent = parts.length ? parts.join(' • ') : 'Insights available';
     }
 
     if (bar) {
@@ -2046,13 +2046,13 @@ window.openEventInSchedule = function(eventId, source = 'schedule') {
 
 function getEventLifecycleStatus(event) {
     if (!event || !event.date) {
-        return { status: 'upcoming', label: '📅 UPCOMING', className: 'status-upcoming' };
+        return { status: 'upcoming', label: 'UPCOMING', className: 'status-upcoming' };
     }
 
     const now = new Date();
     const dateParts = String(event.date).trim().split('-');
     if (dateParts.length !== 3) {
-        return { status: 'upcoming', label: '📅 UPCOMING', className: 'status-upcoming' };
+        return { status: 'upcoming', label: 'UPCOMING', className: 'status-upcoming' };
     }
 
     const year = parseInt(dateParts[0], 10);
@@ -2068,12 +2068,16 @@ function getEventLifecycleStatus(event) {
     const endDate = new Date(endDateParts[0], endDateParts[1] - 1, endDateParts[2], Math.floor(endMinutes / 60), endMinutes % 60, 0);
 
     if (now < startDate) {
-        return { status: 'upcoming', label: '📅 UPCOMING', className: 'status-upcoming' };
+        return { status: 'upcoming', label: 'UPCOMING', className: 'status-upcoming' };
     } else if (now >= startDate && now <= endDate) {
-        return { status: 'live', label: '🟢 LIVE NOW', className: 'status-live' };
+        return { status: 'live', label: 'LIVE NOW', className: 'status-live' };
     } else {
-        return { status: 'finished', label: '🏁 FINISHED', className: 'status-finished' };
+        return { status: 'finished', label: 'FINISHED', className: 'status-finished' };
     }
+}
+
+function renderSaveButtonContent(isSaved) {
+    return `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.4a5.5 5.5 0 0 0 0-7.8Z"/></svg> ${isSaved ? 'Saved' : 'Save'}`;
 }
 
 function createEventCardHTML(event, eventId, isSaved) {
@@ -2086,13 +2090,14 @@ function createEventCardHTML(event, eventId, isSaved) {
     const routeUrl = getSafeExternalUrl(event.route_url);
     const rideWithGpsLink = renderRideWithGpsLink(event, eventId);
     const subtitle = String(event.subtitle || '').trim();
-    const heartClass = isSaved ? 'fas saved' : 'far';
     const weatherText = event.weather || 'TBC';
     const rating = getEventRatingVibes(event);
     const { start, finish, hasDistinctFinish } = getEventLocations(event);
     const primaryLocation = start || finish;
     const primaryMapLink = primaryLocation ? `https://maps.google.com/?q=${encodeURIComponent(primaryLocation)}` : '#';
     const finishMapLink = hasDistinctFinish ? `https://maps.google.com/?q=${encodeURIComponent(finish)}` : primaryMapLink;
+    const distance = Number(event.distance_km);
+    const elevation = Number(event.elevation_m);
     const locationMeta = hasDistinctFinish
         ? `
             <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Start: ${escapeHTML(start)}</span>
@@ -2121,20 +2126,22 @@ function createEventCardHTML(event, eventId, isSaved) {
 
     return `
         <div class="card event-card ${isSponsored ? 'sponsored-card' : ''} ${isPedla ? 'event-card--pedla' : ''}" id="event-${eventId}">
+            ${dateDisplay || timeRange ? `<div class="event-date-line">${escapeHTML(dateDisplay)}${dateDisplay && timeRange ? ' <span aria-hidden="true">/</span> ' : ''}${escapeHTML(timeRange)}</div>` : ''}
             <div class="event-badges">
                 ${isSponsored ? `<span class="tag sponsor-tag"><i class="fas fa-bullhorn"></i> ${escapeHTML(sponsorName || 'SPONSORED')}</span>` : ''}
                 <span class="lifecycle-badge ${lifecycle.className}">${lifecycle.label}</span>
                 ${category ? `<span class="tag">${escapeHTML(category)}</span>` : ''}
                 ${rating ? `<span class="tag secondary-tag">${escapeHTML(rating)}</span>` : ''}
                 <button type="button" class="fav-btn ${isSaved ? 'saved' : ''}" onclick="toggleSave('${eventId}', this)" aria-label="Save event" aria-pressed="${isSaved ? 'true' : 'false'}">
-                    <i class="${heartClass} fa-heart" aria-hidden="true"></i>
+                    ${renderSaveButtonContent(isSaved)}
                 </button>
             </div>
             <h3 class="event-title">${escapeHTML(title)}</h3>
             ${subtitle ? `<p class="event-subtitle">${escapeHTML(subtitle)}</p>` : ''}
             <div class="event-meta">
-                ${dateDisplay || timeRange ? `<span><i class="far fa-calendar" aria-hidden="true"></i> ${dateDisplay} ${dateDisplay && timeRange ? ' • ' : ''} ${timeRange}</span>` : ''}
                 ${locationMeta}
+                ${Number.isFinite(distance) && distance > 0 ? `<span class="event-stat"><strong>${escapeHTML(distance)}</strong> km</span>` : ''}
+                ${Number.isFinite(elevation) && elevation > 0 ? `<span class="event-stat"><strong>${escapeHTML(elevation)}</strong> m elevation</span>` : ''}
                 <span class="event-weather"><i class="fas fa-cloud-sun" aria-hidden="true"></i> Weather: ${weatherText}</span>
             </div>
 
@@ -2151,6 +2158,7 @@ function createEventCardHTML(event, eventId, isSaved) {
                 <button type="button" class="btn btn-map-pin" onclick="panMapToEvent('${escapeHTML(eventId)}')">
                     <i class="fas fa-map-location-dot" aria-hidden="true"></i> Show on Map
                 </button>
+                ${routeUrl && !rideWithGpsLink ? `<a href="${escapeHTML(routeUrl)}" target="_blank" rel="noopener" class="btn btn-route-link" onclick="trackEventAction('open_route_link', '${escapeHTML(eventId)}')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg> ${escapeHTML(event.route_label || 'Route Details')}</a>` : ''}
             </div>
 
             <details class="card-details-toggle">
@@ -2161,7 +2169,6 @@ function createEventCardHTML(event, eventId, isSaved) {
                 <div class="secondary-actions-grid">
                     ${primaryLocation ? `<a href="${primaryMapLink}" target="_blank" rel="noopener" class="btn btn-secondary-action" onclick="trackEventAction('open_start_map', '${escapeHTML(eventId)}')"><i class="fas fa-directions" aria-hidden="true"></i> ${hasDistinctFinish ? 'Start Directions' : 'Directions'}</a>` : ''}
                     ${hasDistinctFinish ? `<a href="${finishMapLink}" target="_blank" rel="noopener" class="btn btn-secondary-action" onclick="trackEventAction('open_finish_map', '${escapeHTML(eventId)}')"><i class="fas fa-flag-checkered" aria-hidden="true"></i> Finish Map</a>` : ''}
-                    ${routeUrl && !rideWithGpsLink ? `<a href="${escapeHTML(routeUrl)}" target="_blank" rel="noopener" class="btn btn-secondary-action" onclick="trackEventAction('open_route_link', '${escapeHTML(eventId)}')"><i class="fas fa-route" aria-hidden="true"></i> ${escapeHTML(event.route_label || 'Route Details')}</a>` : ''}
                     ${renderStageGpxLink(event, eventId)}
                     ${checkpoints.length ? `<button type="button" class="btn btn-secondary-action" onclick="openStageMap('${escapeHTML(eventId)}')"><i class="fas fa-chart-line" aria-hidden="true"></i> Checkpoints</button>` : ''}
                     <button type="button" class="btn btn-secondary-action" onclick="exportStageToCalendar('${escapeHTML(eventId)}')"><i class="far fa-calendar-plus" aria-hidden="true"></i> Add to Calendar</button>
@@ -2179,7 +2186,7 @@ window.toggleSave = function(id, btnElement) {
         savedEvents = savedEvents.filter((eventId) => eventId !== strId);
         if (btnElement) {
             btnElement.classList.remove('saved');
-            btnElement.innerHTML = '<i class="far fa-heart" aria-hidden="true"></i>';
+            btnElement.innerHTML = renderSaveButtonContent(false);
         }
         playAudioCue('unsave');
         trackAnalyticsEvent('remove_saved_event', getEventAnalyticsPayload(strId));
@@ -2187,7 +2194,7 @@ window.toggleSave = function(id, btnElement) {
         savedEvents.push(strId);
         if (btnElement) {
             btnElement.classList.add('saved');
-            btnElement.innerHTML = '<i class="fas fa-heart" aria-hidden="true"></i>';
+            btnElement.innerHTML = renderSaveButtonContent(true);
         }
         playAudioCue('save');
         trackAnalyticsEvent('save_event', getEventAnalyticsPayload(strId));
@@ -2564,8 +2571,8 @@ function updateScheduleMapMarkers() {
 
 const FACILITIES_CACHE_KEY = 'tdu-facilities-cache-v1';
 const FACILITY_TYPES = {
-    water: { label: 'Water', emoji: '💧', icon: 'fa-droplet', className: 'facility-pin-water' },
-    toilet: { label: 'Toilets', emoji: '🚻', icon: 'fa-restroom', className: 'facility-pin-toilet' }
+    water: { label: 'Water', icon: 'fa-droplet', className: 'facility-pin-water', togglePath: 'M12 3S6 10 6 14a6 6 0 0 0 12 0c0-4-6-11-6-11Z' },
+    toilet: { label: 'Toilets', icon: 'fa-restroom', className: 'facility-pin-toilet', togglePath: 'M5 4h14v16H5zM9 8h6M9 12h6M9 16h6' }
 };
 
 function normalizeFacilities(data) {
@@ -2684,7 +2691,7 @@ function addFacilityToggleControl(L) {
                 const btn = L.DomUtil.create('button', `facility-toggle-btn facility-toggle-${type}`, bar);
                 btn.type = 'button';
                 btn.setAttribute('aria-pressed', 'false');
-                btn.innerHTML = `<span aria-hidden="true">${meta.emoji}</span> ${escapeHTML(meta.label)} <span class="facility-toggle-state">Off</span>`;
+                btn.innerHTML = `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${meta.togglePath}"/></svg> ${escapeHTML(meta.label)} <span class="facility-toggle-state">Off</span>`;
                 L.DomEvent.on(btn, 'click', (event) => {
                     L.DomEvent.stop(event);
                     setFacilityLayerVisible(type, btn.getAttribute('aria-pressed') !== 'true', btn);
