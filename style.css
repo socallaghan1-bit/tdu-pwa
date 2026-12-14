@@ -947,6 +947,25 @@ header {
     transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
+.event-card--brand-accent::before {
+    content: "";
+    position: absolute;
+    inset: 12px auto 12px 0;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: linear-gradient(180deg, var(--event-accent), var(--event-accent-secondary));
+    pointer-events: none;
+}
+
+.event-card--brand-accent .event-date-line,
+.event-card--brand-accent .event-meta i {
+    color: var(--event-accent, var(--primary));
+}
+
+.event-card--brand-accent .event-title {
+    color: var(--event-contrast, var(--text-dark));
+}
+
 .event-card--pedla {
     border-color: rgba(25, 44, 224, 0.4);
     box-shadow: 0 2px 12px rgba(13, 24, 138, 0.14);

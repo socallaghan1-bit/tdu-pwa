@@ -2080,6 +2080,17 @@ function renderSaveButtonContent(isSaved) {
     return `<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.4a5.5 5.5 0 0 0 0-7.8Z"/></svg> ${isSaved ? 'Saved' : 'Save'}`;
 }
 
+function getEventBrandColorStyle(event) {
+    const colors = event && event.brand_colors;
+    if (!colors || typeof colors !== 'object' || Array.isArray(colors)) return '';
+
+    const { accent, accent_secondary: accentSecondary, contrast } = colors;
+    const isHexColor = (color) => typeof color === 'string' && /^#[\da-f]{6}$/i.test(color);
+    if (![accent, accentSecondary, contrast].every(isHexColor)) return '';
+
+    return `--event-accent: ${accent}; --event-accent-secondary: ${accentSecondary}; --event-contrast: ${contrast};`;
+}
+
 function createEventCardHTML(event, eventId, isSaved) {
     const title = event.title || 'Untitled Event';
     const category = event.category || '';
@@ -2123,9 +2134,10 @@ function createEventCardHTML(event, eventId, isSaved) {
     const isSponsored = event.is_sponsored === true;
     const isPedla = /pedla/i.test(String(event.id || '')) || /the road/i.test(title);
     const sponsorName = getSponsorName(event);
+    const brandColorStyle = getEventBrandColorStyle(event);
 
     return `
-        <div class="card event-card ${isSponsored ? 'sponsored-card' : ''} ${isPedla ? 'event-card--pedla' : ''}" id="event-${eventId}">
+        <div class="card event-card ${isSponsored ? 'sponsored-card' : ''} ${isPedla ? 'event-card--pedla' : ''}${brandColorStyle ? ' event-card--brand-accent' : ''}"${brandColorStyle ? ` style="${brandColorStyle}"` : ''} id="event-${eventId}">
             ${dateDisplay || timeRange ? `<div class="event-date-line">${escapeHTML(dateDisplay)}${dateDisplay && timeRange ? ' <span aria-hidden="true">/</span> ' : ''}${escapeHTML(timeRange)}</div>` : ''}
             <div class="event-badges">
                 ${isSponsored ? `<span class="tag sponsor-tag"><i class="fas fa-bullhorn"></i> ${escapeHTML(sponsorName || 'SPONSORED')}</span>` : ''}

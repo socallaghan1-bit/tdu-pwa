@@ -1236,5 +1236,156 @@
       "food",
       "city"
     ]
+  },
+  {
+    "id": "2027-winspace-mood-infusion-meridian-group-ride",
+    "title": "Winspace x MOOD x Infusion Network Meridian Group Ride",
+    "category": "Community Rides",
+    "type": "Participation Ride",
+    "date": "2027-01-19",
+    "start_time": "07:00",
+    "end_time": "08:30",
+    "location": "TDU Village, Victoria Square, Adelaide, SA",
+    "brand_colors": {
+      "accent": "#E11D9C",
+      "accent_secondary": "#FF2E93",
+      "contrast": "#1F2937"
+    },
+    "description": "30km no-drop coffee and pastries ride presented by Winspace with MOOD and Infusion Network Meridian; banner notes Grange Jetty and copy mentions Henley Beach.",
+    "tags": [
+      "social-ride",
+      "participation",
+      "coffee",
+      "group-ride"
+    ]
+  },
+  {
+    "id": "2027-womens-social-spin",
+    "title": "Womens Social Spin",
+    "category": "Community Rides",
+    "type": "Participation Ride",
+    "date": "2027-01-19",
+    "start_time": "08:00",
+    "location": "The Detour, 108 Sturt St, Adelaide, SA",
+    "brand_colors": {
+      "accent": "#EAB308",
+      "accent_secondary": "#FACC15",
+      "contrast": "#1F2937"
+    },
+    "description": "Summer Spritz social spin followed by panel chat and brew.",
+    "tags": [
+      "social-ride",
+      "participation",
+      "coffee",
+      "womens"
+    ]
+  },
+  {
+    "id": "2027-sliders-skid-sesh",
+    "title": "Sliders Skid Sesh",
+    "category": "Community Rides",
+    "type": "Participation Ride",
+    "date": "2027-01-19",
+    "start_time": "18:00",
+    "end_time": "21:00",
+    "location": "The Detour, 108 Sturt St, Adelaide, SA",
+    "brand_colors": {
+      "accent": "#EAB308",
+      "accent_secondary": "#FACC15",
+      "contrast": "#1F2937"
+    },
+    "description": "Presented by Smith Optics; $15 rider entry (free spectators), DJs, food and drinks, MC Aidan Burgess.",
+    "tags": [
+      "social-ride",
+      "participation",
+      "party",
+      "adelaide-cbd"
+    ]
+  },
+  {
+    "id": "2027-detour-checkpoint-challenge",
+    "title": "The Detour Checkpoint Challenge",
+    "category": "Community Rides",
+    "type": "Participation Ride",
+    "date": "2027-01-20",
+    "start_time": "07:00",
+    "end_time": "14:00",
+    "location": "The Detour, 108 Sturt St, Adelaide, SA",
+    "brand_colors": {
+      "accent": "#EAB308",
+      "accent_secondary": "#FACC15",
+      "contrast": "#1F2937"
+    },
+    "description": "Doors 7:00am, rollout/locations revealed 7:30am, 2:00pm cutoff. Up to 10 hidden checkpoints in Adelaide Hills (~100km / 2000m full), $99 entry (100 spots).",
+    "tags": [
+      "participation",
+      "gravel",
+      "social-ride",
+      "adelaide-hills"
+    ]
+  },
+  {
+    "id": "2027-golden-gravtime",
+    "title": "Golden Gravtime",
+    "category": "Community Rides",
+    "type": "Participation Ride",
+    "date": "2027-01-21",
+    "start_time": "16:30",
+    "location": "The Detour, 108 Sturt St, Adelaide, SA",
+    "brand_colors": {
+      "accent": "#EAB308",
+      "accent_secondary": "#FACC15",
+      "contrast": "#1F2937"
+    },
+    "description": "Curve mixed-terrain ride (meet 4:30pm, rollout 5:00pm) with city view, ice cream and recovery drinks.",
+    "tags": [
+      "social-ride",
+      "participation",
+      "gravel",
+      "group-ride"
+    ]
+  },
+  {
+    "id": "2027-mood-mixed-terrain-ride",
+    "title": "MOOD Mixed Terrain Ride",
+    "category": "Community Rides",
+    "type": "Participation Ride",
+    "date": "2027-01-22",
+    "start_time": "08:00",
+    "location": "The Detour, 108 Sturt St, Adelaide, SA",
+    "brand_colors": {
+      "accent": "#EAB308",
+      "accent_secondary": "#FACC15",
+      "contrast": "#1F2937"
+    },
+    "description": "Mixed-terrain Adelaide Hills ride led by MOOD.",
+    "tags": [
+      "social-ride",
+      "participation",
+      "gravel",
+      "group-ride"
+    ]
+  },
+  {
+    "id": "hub-the-detour-2027",
+    "title": "The Detour Clubhouse",
+    "name": "The Detour Clubhouse",
+    "category": "Festival",
+    "type": "Festival",
+    "date": "2027-01-19",
+    "end_date": "2027-01-23",
+    "location": "108 Sturt St, Adelaide, SA",
+    "brand_colors": {
+      "accent": "#EAB308",
+      "accent_secondary": "#FACC15",
+      "contrast": "#1F2937"
+    },
+    "description": "Smith, Curve, and Goodness Gravel race-week hub (Maker coffee from 7am, Smith 10am-4pm, Curve demos 11am-3pm).",
+    "tags": [
+      "hub",
+      "coffee",
+      "gravel",
+      "adelaide-cbd"
+    ]
   }
 ]
