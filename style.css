@@ -957,12 +957,34 @@ header {
     pointer-events: none;
 }
 
+.event-card.event-card--brand-accent {
+    background-color: var(--event-background, var(--card-bg));
+    border-color: var(--event-contrast-secondary, var(--border));
+    color: var(--event-contrast, var(--text-dark));
+}
+
 .event-card--brand-accent .event-date-line,
 .event-card--brand-accent .event-meta i {
     color: var(--event-accent, var(--primary));
 }
 
-.event-card--brand-accent .event-title {
+.event-card--brand-accent .event-title,
+.event-card--brand-accent .event-meta,
+.event-card--brand-accent .event-weather,
+.event-card--brand-accent .event-desc,
+.event-card--brand-accent .event-subtitle,
+.event-card--brand-accent .event-stat strong,
+.event-card--brand-accent .details-summary-btn {
+    color: var(--event-contrast, var(--text-dark));
+}
+
+.event-card--brand-accent .event-badges .tag {
+    background: transparent;
+    border: 1px solid var(--event-accent-secondary);
+    color: var(--event-contrast, var(--text-dark));
+}
+
+.event-card--brand-accent .fav-btn {
     color: var(--event-contrast, var(--text-dark));
 }
 
@@ -2931,6 +2953,17 @@ header {
     .luma-pill:hover { background: #33363c; color: #fff; }
     .choice-btn.active { background: #39271e; color: #ffb387; }
     .event-badges .tag { background: #4a2d1d; color: #ffd3b8; }
+    .event-card--brand-accent .event-title,
+    .event-card--brand-accent .event-meta,
+    .event-card--brand-accent .event-weather,
+    .event-card--brand-accent .event-desc,
+    .event-card--brand-accent .event-subtitle,
+    .event-card--brand-accent .event-stat strong,
+    .event-card--brand-accent .details-summary-btn,
+    .event-card--brand-accent .event-badges .tag {
+        color: #f4f2eb;
+    }
+    .event-card--brand-accent .fav-btn.saved { color: #f4f2eb !important; }
     .event-card--pedla { background-color: #141a38; border-color: #7280ff; border-left-color: #7280ff; }
     .event-card--pedla .event-date-line { color: #aab4ff; }
     .event-card--pedla .fav-btn.saved { color: #aab4ff !important; }

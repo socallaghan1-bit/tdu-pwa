@@ -4,6 +4,12 @@
     "title": "THINK! Road Safety Race Day 1: Henley Beach to Gumeracha",
     "category": "Race Stages",
     "type": "Race Stage",
+    "brand_colors": {
+      "accent": "#C87D28",
+      "accent_secondary": "#D98A2B",
+      "contrast": "#1D4ED8",
+      "contrast_secondary": "#1E3A8A"
+    },
     "date": "2027-01-19",
     "start_time": "10:40",
     "end_time": "14:36",
@@ -75,6 +81,12 @@
     "title": "Race Day 2: Angaston to Angaston",
     "category": "Race Stages",
     "type": "Race Stage",
+    "brand_colors": {
+      "accent": "#C87D28",
+      "accent_secondary": "#D98A2B",
+      "contrast": "#1D4ED8",
+      "contrast_secondary": "#1E3A8A"
+    },
     "date": "2027-01-20",
     "start_time": "10:40",
     "end_time": "14:02",
@@ -151,6 +163,12 @@
     "title": "efex Race Day 3: Lobethal to Campbelltown",
     "category": "Race Stages",
     "type": "Race Stage",
+    "brand_colors": {
+      "accent": "#C87D28",
+      "accent_secondary": "#D98A2B",
+      "contrast": "#1D4ED8",
+      "contrast_secondary": "#1E3A8A"
+    },
     "featured": true,
     "featured_priority": 1,
     "featured_reason": "editorial",
@@ -240,6 +258,12 @@
     "title": "Ziptrak® Race Day 4: Glenelg to Victor Harbor",
     "category": "Race Stages",
     "type": "Race Stage",
+    "brand_colors": {
+      "accent": "#C87D28",
+      "accent_secondary": "#D98A2B",
+      "contrast": "#1D4ED8",
+      "contrast_secondary": "#1E3A8A"
+    },
     "date": "2027-01-22",
     "start_time": "10:40",
     "end_time": "14:14",
@@ -331,6 +355,12 @@
     "title": "Ziptrak® Race Day 4: Glenelg to Victor Harbor (Women)",
     "category": "Race Stages",
     "type": "Race Stage",
+    "brand_colors": {
+      "accent": "#C87D28",
+      "accent_secondary": "#D98A2B",
+      "contrast": "#1D4ED8",
+      "contrast_secondary": "#1E3A8A"
+    },
     "date": "2027-01-22",
     "start_time": "12:10",
     "end_time": "16:26",
@@ -421,6 +451,12 @@
     "title": "Race Day 5: Christies Beach to Willunga Hill",
     "category": "Race Stages",
     "type": "Race Stage",
+    "brand_colors": {
+      "accent": "#C87D28",
+      "accent_secondary": "#D98A2B",
+      "contrast": "#1D4ED8",
+      "contrast_secondary": "#1E3A8A"
+    },
     "featured": true,
     "featured_priority": 2,
     "date": "2027-01-23",
@@ -494,6 +530,12 @@
     "title": "Race Day 5: Christies Beach to Willunga Hill (Women)",
     "category": "Race Stages",
     "type": "Race Stage",
+    "brand_colors": {
+      "accent": "#C87D28",
+      "accent_secondary": "#D98A2B",
+      "contrast": "#1D4ED8",
+      "contrast_secondary": "#1E3A8A"
+    },
     "featured": true,
     "featured_priority": 3,
     "featured_reason": "editorial",
@@ -568,6 +610,12 @@
     "title": "Race Day 6: Norwood to Stirling",
     "category": "Race Stages",
     "type": "Race Stage",
+    "brand_colors": {
+      "accent": "#C87D28",
+      "accent_secondary": "#D98A2B",
+      "contrast": "#1D4ED8",
+      "contrast_secondary": "#1E3A8A"
+    },
     "date": "2027-01-24",
     "start_time": "10:40",
     "end_time": "14:00",
@@ -638,6 +686,12 @@
     "title": "Race Day 6: Norwood to Stirling (Women)",
     "category": "Race Stages",
     "type": "Race Stage",
+    "brand_colors": {
+      "accent": "#C87D28",
+      "accent_secondary": "#D98A2B",
+      "contrast": "#1D4ED8",
+      "contrast_secondary": "#1E3A8A"
+    },
     "date": "2027-01-24",
     "start_time": "12:10",
     "end_time": "16:09",
@@ -1386,6 +1440,211 @@
       "coffee",
       "gravel",
       "adelaide-cbd"
+    ]
+  },
+  {
+    "id": "2027-trackhouse-daily-ride-beach",
+    "title": "Trackhouse Daily Ride: Beach",
+    "category": "Community Rides",
+    "type": "Participation Ride",
+    "date": "2027-01-19",
+    "start_time": "07:30",
+    "end_time": "11:00",
+    "location": "Warehouse 16, Andrew Street, Adelaide, SA",
+    "brand_colors": {
+      "background": "#141416",
+      "accent": "#E83E14",
+      "accent_secondary": "#FF451A",
+      "contrast": "#FFFFFF",
+      "contrast_secondary": "#FF451A"
+    },
+    "description": "Coastal day out of Warehouse 16 (meet 7:30am, roll 8am); page lists 80km / 240m climbing with pace tiers from 24-26 to 32 km/h. Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
+    "tags": [
+      "social-ride",
+      "group-ride",
+      "participation"
+    ]
+  },
+  {
+    "id": "2027-trackhouse-daily-ride-barossa",
+    "title": "Trackhouse Daily Ride: Barossa",
+    "category": "Community Rides",
+    "type": "Participation Ride",
+    "date": "2027-01-20",
+    "start_time": "07:30",
+    "end_time": "14:00",
+    "location": "Warehouse 16, Andrew Street, Adelaide, SA",
+    "brand_colors": {
+      "background": "#141416",
+      "accent": "#E83E14",
+      "accent_secondary": "#FF451A",
+      "contrast": "#FFFFFF",
+      "contrast_secondary": "#FF451A"
+    },
+    "description": "Barossa route out of Warehouse 16 (meet 7:30am, roll 8am); longer/hilly day out—verify final distance/route details before locking. Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
+    "tags": [
+      "social-ride",
+      "group-ride",
+      "participation"
+    ]
+  },
+  {
+    "id": "2027-trackhouse-daily-ride-gorge",
+    "title": "Trackhouse Daily Ride: Gorge",
+    "category": "Community Rides",
+    "type": "Participation Ride",
+    "date": "2027-01-21",
+    "start_time": "07:30",
+    "end_time": "12:00",
+    "location": "Warehouse 16, Andrew Street, Adelaide, SA",
+    "brand_colors": {
+      "background": "#141416",
+      "accent": "#E83E14",
+      "accent_secondary": "#FF451A",
+      "contrast": "#FFFFFF",
+      "contrast_secondary": "#FF451A"
+    },
+    "description": "Gorge route out of Warehouse 16 (meet 7:30am, roll 8am); verify final distance/route details before locking. Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
+    "tags": [
+      "social-ride",
+      "group-ride",
+      "participation"
+    ]
+  },
+  {
+    "id": "2027-trackhouse-daily-ride-norton",
+    "title": "Trackhouse Daily Ride: Norton",
+    "category": "Community Rides",
+    "type": "Participation Ride",
+    "date": "2027-01-22",
+    "start_time": "07:30",
+    "end_time": "12:00",
+    "location": "Warehouse 16, Andrew Street, Adelaide, SA",
+    "brand_colors": {
+      "background": "#141416",
+      "accent": "#E83E14",
+      "accent_secondary": "#FF451A",
+      "contrast": "#FFFFFF",
+      "contrast_secondary": "#FF451A"
+    },
+    "description": "Norton route out of Warehouse 16 (meet 7:30am, roll 8am); verify final distance/route details before locking. Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
+    "tags": [
+      "social-ride",
+      "group-ride",
+      "participation"
+    ]
+  },
+  {
+    "id": "2027-trackhouse-daily-ride-willunga",
+    "title": "Trackhouse Daily Ride: Willunga",
+    "category": "Community Rides",
+    "type": "Participation Ride",
+    "date": "2027-01-23",
+    "start_time": "07:30",
+    "end_time": "13:30",
+    "location": "Warehouse 16, Andrew Street, Adelaide, SA",
+    "brand_colors": {
+      "background": "#141416",
+      "accent": "#E83E14",
+      "accent_secondary": "#FF451A",
+      "contrast": "#FFFFFF",
+      "contrast_secondary": "#FF451A"
+    },
+    "description": "Willunga route out of Warehouse 16 (meet 7:30am, roll 8am); big distance/climbing day—verify final distance/route details before locking. Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
+    "tags": [
+      "social-ride",
+      "group-ride",
+      "participation"
+    ]
+  },
+  {
+    "id": "2027-trackhouse-daily-ride-stirling",
+    "title": "Trackhouse Daily Ride: Stirling",
+    "category": "Community Rides",
+    "type": "Participation Ride",
+    "date": "2027-01-24",
+    "start_time": "07:30",
+    "end_time": "12:00",
+    "location": "Warehouse 16, Andrew Street, Adelaide, SA",
+    "brand_colors": {
+      "background": "#141416",
+      "accent": "#E83E14",
+      "accent_secondary": "#FF451A",
+      "contrast": "#FFFFFF",
+      "contrast_secondary": "#FF451A"
+    },
+    "description": "Stirling route out of Warehouse 16 (meet 7:30am, roll 8am); verify final distance/route details before locking. Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
+    "tags": [
+      "social-ride",
+      "group-ride",
+      "participation"
+    ]
+  },
+  {
+    "id": "2027-trackhouse-port-adelaide-nightshift",
+    "title": "Port Adelaide NightShift",
+    "category": "Social",
+    "type": "Criterium",
+    "date": "2027-01-20",
+    "start_time": "15:30",
+    "location": "Port Adelaide, SA",
+    "brand_colors": {
+      "background": "#141416",
+      "accent": "#E83E14",
+      "accent_secondary": "#FF451A",
+      "contrast": "#FFFFFF",
+      "contrast_secondary": "#FF451A"
+    },
+    "description": "Criterium racing by the water from 3:30pm (Juniors through Men's A; provisional schedule, EntryBoss entries open in Jan).",
+    "tags": [
+      "criterium",
+      "race",
+      "participation"
+    ]
+  },
+  {
+    "id": "2027-trackhouse-classic",
+    "title": "The Trackhouse Classic",
+    "category": "Community Rides",
+    "type": "Participation Ride",
+    "date": "2027-01-21",
+    "start_time": "15:00",
+    "location": "Warehouse 16, Andrew Street, Adelaide, SA",
+    "brand_colors": {
+      "background": "#141416",
+      "accent": "#E83E14",
+      "accent_secondary": "#FF451A",
+      "contrast": "#FFFFFF",
+      "contrast_secondary": "#FF451A"
+    },
+    "description": "Gravel/mixed bunch ride/race starting 3pm from Warehouse 16, Andrew St (distance TBC; Strava entry; beers back at Warehouse 16).",
+    "tags": [
+      "gravel",
+      "social-ride",
+      "group-ride",
+      "participation"
+    ]
+  },
+  {
+    "id": "2027-trackhouse-roller-frenzy",
+    "title": "Roller Frenzy",
+    "category": "Social",
+    "type": "Social",
+    "date": "2027-01-22",
+    "start_time": "17:00",
+    "location": "Warehouse 16, Andrew Street, Adelaide, SA",
+    "brand_colors": {
+      "background": "#141416",
+      "accent": "#E83E14",
+      "accent_secondary": "#FF451A",
+      "contrast": "#FFFFFF",
+      "contrast_secondary": "#FF451A"
+    },
+    "description": "Head-to-head roller racing from 5pm with Port Adelaide Cycling Club for a rolling pin (EntryBoss).",
+    "tags": [
+      "participation",
+      "social-ride",
+      "party"
     ]
   }
 ]

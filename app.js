@@ -417,10 +417,14 @@ function getRawEventTags(event) {
 
 function isParticipationEvent(event) {
     const type = `${event.category || ''} ${getEventType(event)}`.toLowerCase();
+    const tags = getRawEventTags(event);
+    // Keep an explicitly tagged criterium race eligible for spectator recommendations.
+    if (type.includes('criterium') && tags.includes('race')) return false;
+
     return type.includes('community ride')
         || type.includes('participation')
         || type.includes('family event')
-        || getRawEventTags(event).some((tag) => PARTICIPATION_TAGS.includes(tag));
+        || tags.some((tag) => PARTICIPATION_TAGS.includes(tag));
 }
 
 function getEventTags(event) {
@@ -2084,11 +2088,26 @@ function getEventBrandColorStyle(event) {
     const colors = event && event.brand_colors;
     if (!colors || typeof colors !== 'object' || Array.isArray(colors)) return '';
 
-    const { accent, accent_secondary: accentSecondary, contrast } = colors;
+    const {
+        accent,
+        accent_secondary: accentSecondary,
+        contrast,
+        contrast_secondary: contrastSecondary,
+        background
+    } = colors;
     const isHexColor = (color) => typeof color === 'string' && /^#[\da-f]{6}$/i.test(color);
     if (![accent, accentSecondary, contrast].every(isHexColor)) return '';
 
-    return `--event-accent: ${accent}; --event-accent-secondary: ${accentSecondary}; --event-contrast: ${contrast};`;
+    if (background !== undefined && !isHexColor(background)) return '';
+    if (contrastSecondary !== undefined && !isHexColor(contrastSecondary)) return '';
+
+    return [
+        `--event-accent: ${accent}`,
+        `--event-accent-secondary: ${accentSecondary}`,
+        `--event-contrast: ${contrast}`,
+        ...(background ? [`--event-background: ${background}`] : []),
+        ...(contrastSecondary ? [`--event-contrast-secondary: ${contrastSecondary}`] : [])
+    ].join('; ') + ';';
 }
 
 function createEventCardHTML(event, eventId, isSaved) {
