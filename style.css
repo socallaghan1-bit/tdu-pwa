@@ -528,6 +528,14 @@ header {
     display: none;
 }
 
+@media (hover: hover) and (pointer: fine) {
+    #luma-category-filters, #day-filters { cursor: grab; }
+    #luma-category-filters.is-dragging, #day-filters.is-dragging {
+        cursor: grabbing;
+        user-select: none;
+    }
+}
+
 /* Lu.ma-Style Pills */
 .luma-pills {
     padding-bottom: 6px;
@@ -848,6 +856,24 @@ header {
     transform: rotate(45deg);
     color: white;
     font-size: 0.82rem;
+}
+
+.marker-pin .brand-map-logo {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: white;
+    object-fit: contain;
+    transform: rotate(45deg);
+}
+
+.map-popup-card > .brand-map-logo {
+    display: block;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 6px;
+    object-fit: contain;
 }
 
 .marker-pin:hover {
@@ -3021,6 +3047,7 @@ header {
 }
 .fav-btn.saved { color: var(--text-dark) !important; }
 .fav-btn.saved svg { fill: currentColor; }
+.event-card--brand-accent .fav-btn.saved { color: var(--event-contrast, var(--text-dark)) !important; }
 .event-card--pedla .fav-btn.saved { color: #192CE0 !important; }
 .card-primary-actions { flex-wrap: wrap; }
 .card-primary-actions .btn { flex: 1 1 auto; border-radius: 999px; min-height: 38px; }
@@ -3033,6 +3060,9 @@ header {
 .btn-primary { background: var(--primary); border-color: var(--primary); color: #0E1014; }
 .btn-primary:hover { background: #c94f00; border-color: #c94f00; color: #fff; }
 .sponsor-showcase-card, .sponsored-card { background: var(--card-bg) !important; box-shadow: none !important; }
+.sponsor-spotlight-label { font-size: 0.75rem; font-weight: 800; color: #b53d05; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.sponsor-spotlight-title { margin: 0 0 0.5rem; font-size: 1.2rem; color: var(--text-dark); }
+.sponsor-spotlight-description { margin: 0 0 1rem; font-size: 0.95rem; line-height: 1.4; color: var(--text-light); }
 .sponsor-showcase-card .event-title { color: var(--text-dark); }
 .sponsor-showcase-card .event-desc { color: var(--text-light); }
 .sponsored-card.event-card--pedla { border-color: #192CE0 !important; }
@@ -3066,6 +3096,7 @@ header {
     .luma-pill.active, .filter-btn.active { background: #f4f2eb; border-color: #f4f2eb; color: #0E1014; }
     .luma-pill:hover { background: #33363c; color: #fff; }
     .choice-btn.active { background: #39271e; color: #ffb387; }
+    .sponsor-spotlight-label { color: #ff9a59; }
     .event-badges .tag { background: #4a2d1d; color: #ffd3b8; }
     .event-card--brand-accent .event-title,
     .event-card--brand-accent .event-meta,
@@ -3081,7 +3112,11 @@ header {
     .event-card--brand-accent .ride-intensity {
         color: #f4f2eb;
     }
+    .event-card--brand-accent .fav-btn,
+    .event-card--brand-accent .btn-route-link { color: #f4f2eb; }
     .event-card--brand-accent .fav-btn.saved { color: #f4f2eb !important; }
+    .event-card--brand-accent .btn-route-link:hover,
+    .event-card--brand-accent .btn-route-link:focus-visible { background: #33363c; color: #fff; }
     .event-card--pedla { background-color: #141a38; border-color: #7280ff; border-left-color: #7280ff; }
     .event-card--pedla .event-date-line { color: #aab4ff; }
     .event-card--pedla .fav-btn.saved { color: #aab4ff !important; }

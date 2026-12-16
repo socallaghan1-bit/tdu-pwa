@@ -2128,13 +2128,16 @@ function renderRideStatStrip(event) {
     if (Number.isFinite(event.distanceKm) && event.distanceKm > 0
         && Number.isFinite(event.elevationM) && event.elevationM >= 0) {
         const climbPerKm = event.elevationM / event.distanceKm;
-        const [label, width] = climbPerKm < 6 ? ['Flat / Coastal', 25]
+        const [terrainLabel, terrainWidth] = climbPerKm < 6 ? ['Flat / Coastal', 25]
             : climbPerKm < 11 ? ['Rolling', 50]
                 : climbPerKm <= 16 ? ['Punchy', 75]
                     : ['Steep / Big Hills', 100];
+        const label = event.climbIntensityLabel === 'Big Day' ? `Big Day · ${terrainLabel}`
+            : event.climbIntensityLabel === 'Punchy' ? 'Punchy' : terrainLabel;
+        const width = event.climbIntensityLabel === 'Punchy' ? 75 : terrainWidth;
         intensityMarkup = `
             <div class="ride-intensity">
-                <span>Climb intensity: <strong>${label}${event.statsApproximate === true ? ' (approx.)' : ''}</strong></span>
+                <span>Climb intensity: <strong>${escapeHTML(label)}${event.statsApproximate === true ? ' (approx.)' : ''}</strong></span>
                 <span class="ride-intensity__track" aria-hidden="true"><span class="ride-intensity__fill" style="width: ${width}%"></span></span>
             </div>
         `;
@@ -2448,6 +2451,17 @@ function getEventCategoryColor(event) {
     return { bg: '#f26522', icon: 'fa-location-dot', label: 'Event' };
 }
 
+function getBrandLogoPath(event) {
+    const path = event && event.brand_logo;
+    return typeof path === 'string' && /^(?:\.\/)?assets\/brands\/[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9_-]+)*\.(?:png|jpe?g|webp|svg)$/i.test(path)
+        ? path : '';
+}
+
+function renderBrandLogo(event) {
+    const path = getBrandLogoPath(event);
+    return path ? `<img class="brand-map-logo" src="${escapeHTML(path)}" alt="" onerror="this.remove()">` : '';
+}
+
 async function initScheduleMap() {
     const container = document.getElementById('schedule-interactive-map');
     const statusEl = document.getElementById('schedule-map-status');
@@ -2513,7 +2527,8 @@ function buildSchedulePopup(event, meta, eventId) {
     const routeUrl = getSafeExternalUrl(event.route_url);
     return `
         <div class="map-popup-card">
-            <div class="popup-tag" style="background:${meta.bg}20; color:${meta.bg};">${escapeHTML(meta.label)}</div>
+            ${renderBrandLogo(event)}
+            <div class="popup-tag" style="background:${meta.bg}20; color:${meta.bg};"><i class="fas ${meta.icon}" aria-hidden="true"></i> ${escapeHTML(meta.label)}</div>
             <h4 class="popup-title">${escapeHTML(event.title || 'Event')}</h4>
             <div class="popup-meta">
                 ${event.date ? `<span><i class="far fa-calendar"></i> ${escapeHTML(formatEventDateRange(event))}</span>` : ''}
@@ -2554,7 +2569,7 @@ function updateScheduleMapMarkers() {
             const customIcon = window.L.divIcon({
                 className: 'custom-map-marker',
                 html: `<div class="marker-pin" style="background-color: ${meta.bg};" data-event-id="${escapeHTML(eventId)}">
-                          <i class="fas ${meta.icon}"></i>
+                          <i class="fas ${meta.icon}"></i>${renderBrandLogo(event)}
                        </div>`,
                 iconSize: [32, 32],
                 iconAnchor: [16, 32],
@@ -3078,11 +3093,11 @@ function getSafeSponsorLink(link) {
 
 function buildSponsorShowcaseInnerHTML(sponsor) {
     return `
-        <div style="font-size: 0.75rem; font-weight: 800; color: #f26522; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 0.5rem;">
+        <div class="sponsor-spotlight-label">
             <i class="fas fa-star"></i> OFFICIAL PARTNER SPOTLIGHT
         </div>
-        <h3 style="margin: 0 0 0.5rem 0; font-size: 1.2rem; color: #111;">${escapeHTML(sponsor.title)}</h3>
-        <p style="margin: 0 0 1rem 0; font-size: 0.95rem; color: #444; line-height: 1.4;">${escapeHTML(sponsor.description || '')}</p>
+        <h3 class="sponsor-spotlight-title">${escapeHTML(sponsor.title)}</h3>
+        <p class="sponsor-spotlight-description">${escapeHTML(sponsor.description || '')}</p>
         <a href="${escapeHTML(getSafeSponsorLink(sponsor.link))}" target="_blank" rel="noopener" class="btn btn-primary" style="display: inline-block; width: 100%; text-align: center; text-decoration: none; padding: 0.75rem 1rem;">
             <i class="fas fa-arrow-up-right-from-square"></i> ${escapeHTML(sponsor.cta || 'Visit Partner')}
         </a>
@@ -3116,6 +3131,77 @@ async function loadDynamicSponsor() {
         console.warn('Failed to load dynamic sponsor:', error);
     }
 }
+
+function enableFilterScrolling(strip) {
+    if (!strip) return;
+    let startX = 0;
+    let startScroll = 0;
+    let pointerId = null;
+    let dragged = false;
+    let suppressClick = false;
+
+    strip.addEventListener('wheel', (event) => {
+        if (event.ctrlKey || event.metaKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+        const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? strip.clientWidth : 1;
+        const next = Math.max(0, Math.min(strip.scrollWidth - strip.clientWidth, strip.scrollLeft + event.deltaY * scale));
+        if (next !== strip.scrollLeft) {
+            strip.scrollLeft = next;
+            event.preventDefault();
+        }
+    }, { passive: false });
+
+    strip.addEventListener('pointerdown', (event) => {
+        if (event.pointerType !== 'mouse' || event.button !== 0) return;
+        pointerId = event.pointerId;
+        startX = event.clientX;
+        startScroll = strip.scrollLeft;
+        dragged = false;
+    });
+    strip.addEventListener('pointermove', (event) => {
+        if (event.pointerId !== pointerId) return;
+        const distance = event.clientX - startX;
+        if (!dragged && Math.abs(distance) > 5) {
+            dragged = true;
+            suppressClick = true;
+            strip.setPointerCapture(pointerId);
+            strip.classList.add('is-dragging');
+        }
+        if (dragged) {
+            strip.scrollLeft = startScroll - distance;
+            event.preventDefault();
+        }
+    });
+    const endDrag = (event) => {
+        if (event.pointerId !== pointerId) return;
+        pointerId = null;
+        strip.classList.remove('is-dragging');
+        if (dragged) setTimeout(() => { suppressClick = false; }, 0);
+    };
+    strip.addEventListener('pointerup', endDrag);
+    strip.addEventListener('pointercancel', endDrag);
+    strip.addEventListener('pointerleave', (event) => {
+        if (!dragged) endDrag(event);
+    });
+    strip.addEventListener('click', (event) => {
+        if (suppressClick) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+        }
+    }, true);
+}
+
+['luma-category-filters', 'day-filters'].forEach((id) => enableFilterScrolling(document.getElementById(id)));
+
+let scheduleMapResizeFrame = null;
+function resizeScheduleMap() {
+    if (scheduleMapResizeFrame !== null) cancelAnimationFrame(scheduleMapResizeFrame);
+    scheduleMapResizeFrame = requestAnimationFrame(() => {
+        scheduleMapResizeFrame = null;
+        if (scheduleMap) scheduleMap.invalidateSize({ pan: false, debounceMoveend: true });
+    });
+}
+window.addEventListener('resize', resizeScheduleMap);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', resizeScheduleMap);
 
 checkPWAStatus();
 updateSoundButtonUI(isAudioFeedbackEnabled());
