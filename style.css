@@ -947,6 +947,22 @@ header {
     transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
+.event-card--tdu-stage {
+    --event-accent: #C87D28;
+    --event-accent-secondary: #D98A2B;
+    --event-contrast: #1D4ED8;
+    --event-contrast-secondary: #1E3A8A;
+    --event-background: #EFF6FF;
+}
+
+.event-card--oceania {
+    --event-accent: #059669;
+    --event-accent-secondary: #10B981;
+    --event-contrast: #FFFFFF;
+    --event-contrast-secondary: #047857;
+    --event-background: #0B261F;
+}
+
 .event-card--brand-accent::before {
     content: "";
     position: absolute;
@@ -990,7 +1006,7 @@ header {
 
 .event-card--brand-accent .btn-route-link {
     border-color: var(--event-accent-secondary);
-    color: var(--text-dark);
+    color: var(--event-contrast, var(--text-dark));
 }
 
 .event-card--brand-accent .btn-route-link:hover,

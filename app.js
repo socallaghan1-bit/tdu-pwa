@@ -439,7 +439,6 @@ function getEventTags(event) {
         tags.add('climbing');
     }
     if (text.includes('gravel')) tags.add('gravel');
-    if (text.includes('coffee') || text.includes('cafe')) tags.add('coffee');
     if (text.includes('beer') || text.includes('bar') || text.includes('atmosphere')) tags.add('beer');
     if (text.includes('family')) tags.add('family');
     if (text.includes('social')) tags.add('social');
@@ -459,7 +458,7 @@ function isRideEvent(event) {
     if (isWatchEvent(event)) return false;
     const type = `${event.category || ''} ${getEventType(event)}`.toLowerCase();
     const tags = getEventTags(event);
-    return type.includes('ride') || type.includes('bunchies') || tags.some((tag) => ['ride', 'group ride', 'gravel', 'participatory'].includes(tag));
+    return type.includes('ride') || type.includes('bunchies') || tags.some((tag) => ['ride', 'bunchies', 'gravel', 'participatory'].includes(tag));
 }
 
 function isWatchEvent(event) {
@@ -1135,7 +1134,7 @@ function matchesCategoryFilter(event, filter) {
     const f = filter.toLowerCase();
 
     if (f.includes('coffee')) {
-        return tags.includes('coffee') || text.includes('coffee') || text.includes('cafe') || text.includes('espresso');
+        return tags.includes('coffee') || tags.includes('hub');
     }
     if (f.includes('beer') || f.includes('social') || f.includes('pop-up') || f.includes('popups')) {
         return cat.includes('social') || type.includes('social') || cat.includes('pop-up') || cat.includes('popup') || tags.includes('beer') || tags.includes('social') || tags.includes('wine') || text.includes('beer') || text.includes('brewery') || text.includes('party');
@@ -1144,7 +1143,7 @@ function matchesCategoryFilter(event, filter) {
         return cat.includes('family') || type.includes('family') || tags.includes('family') || tags.includes('kids');
     }
     if (f.includes('group rides') || f.includes('ride')) {
-        return cat.includes('ride') || cat.includes('bunchies') || type.includes('ride') || tags.includes('ride');
+        return cat.includes('ride') || cat.includes('bunchies') || type.includes('ride') || tags.includes('ride') || tags.includes('bunchies');
     }
     if (f.includes('race') || f.includes('stages') || f.includes('stage')) {
         return cat.includes('stage') || type.includes('stage') || cat.includes('race') || tags.includes('race');
@@ -2153,11 +2152,14 @@ function createEventCardHTML(event, eventId, isSaved) {
     const lifecycle = getEventLifecycleStatus(event);
     const isSponsored = event.is_sponsored === true;
     const isPedla = /pedla/i.test(String(event.id || '')) || /the road/i.test(title);
+    const isOfficialTduStage = /^2027-(?:men-[1-6]|women-[1-3])$/.test(String(event.id || eventId));
+    const isOceaniaChampionship = ['2027-oceania-tt', '2027-psl-sakickit-crit', '2027-oceania-rr'].includes(String(event.id || eventId));
     const sponsorName = getSponsorName(event);
     const brandColorStyle = getEventBrandColorStyle(event);
+    const hasCardAccent = Boolean(brandColorStyle) || isOfficialTduStage || isOceaniaChampionship;
 
     return `
-        <div class="card event-card ${isSponsored ? 'sponsored-card' : ''} ${isPedla ? 'event-card--pedla' : ''}${brandColorStyle ? ' event-card--brand-accent' : ''}"${brandColorStyle ? ` style="${brandColorStyle}"` : ''} id="event-${eventId}">
+        <div class="card event-card ${isSponsored ? 'sponsored-card' : ''} ${isPedla ? 'event-card--pedla' : ''}${hasCardAccent ? ' event-card--brand-accent' : ''}${isOfficialTduStage ? ' event-card--tdu-stage' : ''}${isOceaniaChampionship ? ' event-card--oceania' : ''}"${brandColorStyle ? ` style="${brandColorStyle}"` : ''} id="event-${eventId}">
             ${dateDisplay || timeRange ? `<div class="event-date-line">${escapeHTML(dateDisplay)}${dateDisplay && timeRange ? ' <span aria-hidden="true">/</span> ' : ''}${escapeHTML(timeRange)}</div>` : ''}
             <div class="event-badges">
                 ${isSponsored ? `<span class="tag sponsor-tag"><i class="fas fa-bullhorn"></i> ${escapeHTML(sponsorName || 'SPONSORED')}</span>` : ''}
