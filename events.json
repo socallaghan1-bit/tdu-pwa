@@ -1454,7 +1454,7 @@
   },
   {
     "id": "2027-winspace-mood-infusion-meridian-group-ride",
-    "brand_logo": "icons/mood.jpeg",
+    "brand_logo": "icons/winspace.avif",
     "coords": "-34.9286,138.6000",
     "title": "Winspace x MOOD x Infusion Network Meridian Group Ride",
     "category": "Bunchies",
@@ -1462,13 +1462,15 @@
     "date": "2027-01-19",
     "start_time": "07:00",
     "end_time": "08:30",
+    "end_time_approximate": true,
     "location": "TDU Village, Victoria Square, Adelaide, SA",
+    "finish_location": "Beach / Grange / Henley area (exact finish unconfirmed)",
     "brand_colors": {
       "accent": "#E11D9C",
       "accent_secondary": "#FF2E93",
       "contrast": "#1F2937"
     },
-    "description": "30km no-drop coffee and pastries ride presented by Winspace with MOOD and Infusion Network Meridian; banner notes Grange Jetty and copy mentions Henley Beach.",
+    "description": "30 km no-drop group ride with coffee & pastries, presented by Winspace x MOOD x Infusion Network Meridian. Depart TDU Village, Victoria Square at 7:00 AM; finish around 8:30 AM at the beach (Grange / Henley area; exact finish unconfirmed).",
     "tags": [
       "bunchies",
       "participation",
@@ -1476,9 +1478,10 @@
     ],
     "distanceKm": 30,
     "elevationM": null,
-    "difficulty": "Social",
-    "parcours": "No-drop group ride; banner notes Grange Jetty and copy mentions Henley Beach.",
-    "card_summary": "Coffee and pastries ride presented by Winspace with MOOD and Infusion Network Meridian."
+    "difficulty": "No drop",
+    "rollTime": "07:00",
+    "parcours": "TDU Village to the beach / Grange / Henley area; exact finish unconfirmed.",
+    "card_summary": "Coffee & pastries with Winspace x MOOD x Infusion Network Meridian."
   },
   {
     "id": "2027-womens-social-spin",

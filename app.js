@@ -251,9 +251,10 @@ function formatTime(timeStr) {
     return `${displayHours}:${String(minutes).padStart(2, '0')} ${hours < 12 ? 'AM' : 'PM'}`;
 }
 
-function formatTimeRange(startStr, endStr) {
+function formatTimeRange(startStr, endStr, endApproximate = false) {
     const start = formatTime(startStr);
-    const end = formatTime(endStr);
+    const formattedEnd = formatTime(endStr);
+    const end = formattedEnd ? `${endApproximate ? '~' : ''}${formattedEnd}` : '';
     if (start && end) return `${start}–${end}`;
     return start || end;
 }
@@ -1350,6 +1351,7 @@ function getStageMapCheckpoints(event) {
                 name: String(checkpoint.name || 'Checkpoint'),
                 description: String(checkpoint.description || ''),
                 address: checkpoint.address ? String(checkpoint.address) : '',
+                location: String(checkpoint.location || ''),
                 type: String(checkpoint.type || ''),
                 brand_logo: getBrandLogoPath(checkpoint),
                 url,
@@ -2193,7 +2195,7 @@ function createEventCardHTML(event, eventId, isSaved) {
 
     let timeRange = startTime;
     if (startTime && endTime) {
-        timeRange += ' - ' + endTime;
+        timeRange += ' - ' + (event.end_time_approximate === true ? '~' : '') + endTime;
     } else if (startTime && hasRideDistanceData(event)) {
         const estimatedEnd = calculateEventEndTime(event);
         if (estimatedEnd.isEstimated && estimatedEnd.time) {
@@ -2208,17 +2210,19 @@ function createEventCardHTML(event, eventId, isSaved) {
     const isPedla = /pedla/i.test(String(event.id || '')) || /the road/i.test(title);
     const isOfficialTduStage = /^2027-(?:men-[1-6]|women-[1-3])$/.test(String(event.id || eventId));
     const isOceaniaChampionship = ['2027-oceania-tt', '2027-psl-sakickit-crit', '2027-oceania-rr'].includes(String(event.id || eventId));
+    const isFestival = isTourVillageEvent(event) || /\bfestival\b/i.test(`${category} ${event.type || ''}`);
     const sponsorName = getSponsorName(event);
-    const brandColorStyle = getEventBrandColorStyle(event);
-    const hasCardAccent = Boolean(brandColorStyle) || isOfficialTduStage || isOceaniaChampionship;
+    const brandColorStyle = isFestival ? '' : getEventBrandColorStyle(event);
+    const hasCardAccent = Boolean(brandColorStyle) || isOfficialTduStage || isOceaniaChampionship || isFestival;
 
     return `
-        <div class="card event-card ${isSponsored ? 'sponsored-card' : ''} ${isPedla ? 'event-card--pedla' : ''}${hasCardAccent ? ' event-card--brand-accent' : ''}${isOfficialTduStage ? ' event-card--tdu-stage' : ''}${isOceaniaChampionship ? ' event-card--oceania' : ''}"${brandColorStyle ? ` style="${brandColorStyle}"` : ''} id="event-${eventId}">
+        <div class="card event-card ${isSponsored ? 'sponsored-card' : ''} ${isPedla ? 'event-card--pedla' : ''}${hasCardAccent ? ' event-card--brand-accent' : ''}${isOfficialTduStage ? ' event-card--tdu-stage' : ''}${isOceaniaChampionship ? ' event-card--oceania' : ''}${isFestival ? ' event-card--festival' : ''}"${brandColorStyle ? ` style="${brandColorStyle}"` : ''} id="event-${eventId}">
             ${dateDisplay || timeRange ? `<div class="event-date-line">${escapeHTML(dateDisplay)}${dateDisplay && timeRange ? ' <span aria-hidden="true">/</span> ' : ''}${escapeHTML(timeRange)}</div>` : ''}
             <div class="event-badges">
                 ${isSponsored ? `<span class="tag sponsor-tag"><i class="fas fa-bullhorn"></i> ${escapeHTML(sponsorName || 'SPONSORED')}</span>` : ''}
                 <span class="lifecycle-badge ${lifecycle.className}">${lifecycle.label}</span>
                 ${category ? `<span class="tag">${escapeHTML(category)}</span>` : ''}
+                ${renderTourVillageBadge(event)}
                 ${rating ? `<span class="tag secondary-tag">${escapeHTML(rating)}</span>` : ''}
                 <button type="button" class="fav-btn ${isSaved ? 'saved' : ''}" onclick="toggleSave('${eventId}', this)" aria-label="Save event" aria-pressed="${isSaved ? 'true' : 'false'}">
                     ${renderSaveButtonContent(isSaved)}
@@ -2452,6 +2456,18 @@ function getEventCategoryColor(event) {
     return { bg: '#f26522', icon: 'fa-location-dot', label: 'Event' };
 }
 
+function isTourVillageEvent(event) {
+    if (!event) return false;
+    const venue = `${event.title || ''} ${event.name || ''} ${event.location || ''} ${event.address || ''}`;
+    return /\b(?:tour|tdu)\s+village\b|\bvictoria\s+square\b|\btarntanyangga\b/i.test(venue);
+}
+
+function renderTourVillageBadge(event) {
+    return isTourVillageEvent(event)
+        ? '<span class="tour-village-badge"><i class="fas fa-tents" aria-hidden="true"></i> Tour Village</span>'
+        : '';
+}
+
 function getBrandLogoPath(event) {
     const path = event && event.brand_logo;
     if (path) {
@@ -2468,7 +2484,9 @@ function getBrandLogoPath(event) {
         [/\b(?:black\s*sheep|trackhouse)\b/i, 'icons/blacksheep.jpeg'],
         [/\bmaap\b/i, 'icons/maap.png'],
         [/\b(?:pedla|the road)\b/i, 'icons/pedla.webp'],
-        [/\b(?:mood|winspace)\b/i, 'icons/mood.jpeg'],
+        [/\bwinspace\b/i, 'icons/winspace.avif'],
+        [/\bspecialized\b/i, 'icons/specialized.webp'],
+        [/\bmood\b/i, 'icons/mood.jpeg'],
         [/\bauscycling\b/i, 'icons/auscycling.jpeg'],
         [/\b(?:curve|the detour)\b/i, 'icons/curve.avif'],
         [/\btour down under\b/i, 'icons/TDUlogo.png']
@@ -2478,7 +2496,8 @@ function getBrandLogoPath(event) {
     if (/^\d{4}-(?:men|women)-\d+$/.test(String(event.id || ''))) return 'icons/TDUlogo.png';
 
     const venue = String(event.location || event.address || '');
-    if (proVeloPattern.test(venue)) return 'icons/provelosuperleague.png';
+    const venueBrand = brands.find(([pattern]) => pattern.test(venue));
+    if (venueBrand) return venueBrand[1];
     if (/\bwarehouse\s*16\b|\bandrew\s+st(?:reet)?\b/i.test(venue)) return 'icons/blacksheep.jpeg';
     if (/\b63\s+light\s+square\b/i.test(venue)) return 'icons/maap.png';
     if (/\b145\s+franklin\s+st(?:reet)?\b/i.test(venue)) return 'icons/pedla.webp';
@@ -2495,12 +2514,14 @@ function renderBrandLogo(event, inPin = false) {
 }
 
 function createMapPinIcon(L, event, meta, { pinClass = '', size = 32, eventId = '' } = {}) {
-    const logo = renderBrandLogo(event, true);
-    if (logo) size = 40;
+    const isVillage = isTourVillageEvent(event);
+    // Village pins show the venue identity; organizer logos stay in their popups.
+    const logo = isVillage ? '' : renderBrandLogo(event, true);
+    if (logo || isVillage) size = 40;
     return L.divIcon({
         className: 'custom-map-marker',
-        html: `<div class="marker-pin ${escapeHTML(pinClass)}${logo ? ' marker-pin--brand' : ''}" style="background-color: ${meta.bg}; width: ${size}px; height: ${size}px;"${eventId ? ` data-event-id="${escapeHTML(eventId)}"` : ''}>
-                   <i class="fas ${meta.icon}" aria-hidden="true"></i>${logo}
+        html: `<div class="marker-pin ${escapeHTML(pinClass)}${logo ? ' marker-pin--brand' : ''}${isVillage ? ' pin-tour-village' : ''}" style="background-color: ${meta.bg}; width: ${size}px; height: ${size}px;"${eventId ? ` data-event-id="${escapeHTML(eventId)}"` : ''}${isVillage ? ' title="Tour Village"' : ''}>
+                   <i class="fas ${isVillage ? 'fa-tents' : meta.icon}" aria-hidden="true"></i>${logo}
                </div>`,
         iconSize: [size, size],
         iconAnchor: [size / 2, size],
@@ -2575,7 +2596,7 @@ function getSpectatorHub(event) {
 }
 
 function buildSchedulePopup(event, meta, eventId) {
-    const timeRange = formatTimeRange(event.start_time, event.end_time);
+    const timeRange = formatTimeRange(event.start_time, event.end_time, event.end_time_approximate === true);
     const loc = event.location || event.finish_location || 'Adelaide';
     const hub = getSpectatorHub(event);
     const routeUrl = getSafeExternalUrl(event.route_url);
@@ -2583,6 +2604,7 @@ function buildSchedulePopup(event, meta, eventId) {
         <div class="map-popup-card">
             <div class="map-popup-header">
                 ${renderBrandLogo(event)}
+                ${renderTourVillageBadge(event)}
                 <div class="popup-tag" style="background:${meta.bg}20; color:${meta.bg};"><i class="fas ${meta.icon}" aria-hidden="true"></i> ${escapeHTML(meta.label)}</div>
                 <h4 class="popup-title">${escapeHTML(event.title || 'Event')}</h4>
             </div>
@@ -2682,6 +2704,7 @@ function updateScheduleMapMarkers() {
                 <div class="map-popup-card cp-popup-card${isHub ? ' hub-popup-card' : ''}">
                     <div class="map-popup-header">
                         ${renderBrandLogo(cp)}
+                        ${renderTourVillageBadge(cp)}
                         ${isHub ? '<div class="popup-tag popup-tag-hub">Spectator Hub</div>' : ''}
                         <strong>${escapeHTML(name)}</strong>
                     </div>

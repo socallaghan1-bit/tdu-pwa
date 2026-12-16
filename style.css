@@ -956,6 +956,30 @@ header {
     font-size: 0.68rem;
 }
 
+.marker-pin.pin-tour-village {
+    background-color: #D99A2B !important;
+    border-color: #6F3C05;
+    box-shadow: 0 0 0 3px rgba(217, 154, 43, 0.3), 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.marker-pin.pin-tour-village i {
+    color: #342005;
+    font-size: 1rem;
+}
+
+.tour-village-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+    background: #6F3C05;
+    color: #FFF1CF;
+    font-size: 0.65rem;
+    font-weight: 800;
+}
+
 .map-popup-card {
     padding: 4px;
     font-family: inherit;
@@ -3250,4 +3274,49 @@ header {
 @media (prefers-reduced-motion: reduce) {
     .modal-card { animation: none; }
     .drawer-overlay, .drawer-content { transition: none; }
+}
+
+.event-card.event-card--festival {
+    --event-accent: #6F3C05;
+    --event-accent-secondary: #966015;
+    --event-contrast: #342005;
+    --event-contrast-secondary: #B4771A;
+    --event-background: #F2C46D;
+    background: linear-gradient(135deg, #F9D58B, #E8B34F);
+    border: 2px solid #A66A16;
+    color: var(--event-contrast);
+}
+
+.event-card--festival .event-date-line,
+.event-card--festival .event-title,
+.event-card--festival .event-meta,
+.event-card--festival .event-meta i,
+.event-card--festival .event-weather,
+.event-card--festival .event-desc,
+.event-card--festival .event-subtitle,
+.event-card--festival .event-stat strong,
+.event-card--festival .details-summary-btn,
+.event-card--festival .ride-stat-pill,
+.event-card--festival .ride-stats-qualifier,
+.event-card--festival .ride-parcours,
+.event-card--festival .ride-intensity,
+.event-card--festival .fav-btn {
+    color: #342005;
+}
+
+.event-card--festival .event-badges .tag,
+.event-card--festival .card-primary-actions .btn {
+    background: #6F3C05;
+    border-color: #6F3C05;
+    color: #FFF1CF;
+}
+
+.event-card--festival .fav-btn.saved {
+    color: #6F3C05 !important;
+}
+
+.event-card--festival .card-primary-actions .btn:hover,
+.event-card--festival .card-primary-actions .btn:focus-visible {
+    background: #3D2104;
+    color: #FFFFFF;
 }

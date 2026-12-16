@@ -46,6 +46,7 @@
         return `<div class="map-popup-card cp-popup-card">
                     <div class="map-popup-header">
                         ${renderBrandLogo(checkpoint)}
+                        ${renderTourVillageBadge(checkpoint)}
                         ${label}<strong>${escapeHTML(checkpoint.name)}</strong>
                     </div>
                     ${times}${description}${link}
@@ -97,7 +98,7 @@
             const point = [checkpoint.lat, checkpoint.lng];
             const color = CHECKPOINT_COLORS[checkpoint.type] || '#f26522';
             // A compact PACC emblem would be more legible than the full oval at pin size.
-            const marker = getBrandLogoPath(checkpoint)
+            const marker = isTourVillageEvent(checkpoint) || getBrandLogoPath(checkpoint)
                 ? L.marker(point, {
                     icon: createMapPinIcon(L, checkpoint, {
                         bg: color,
