@@ -988,6 +988,18 @@ header {
     color: var(--event-contrast, var(--text-dark));
 }
 
+.event-card--brand-accent .btn-route-link {
+    border-color: var(--event-accent-secondary);
+    color: var(--text-dark);
+}
+
+.event-card--brand-accent .btn-route-link:hover,
+.event-card--brand-accent .btn-route-link:focus-visible {
+    background: var(--event-accent);
+    border-color: var(--event-accent);
+    color: #FFFFFF;
+}
+
 .event-card--pedla {
     border-color: rgba(25, 44, 224, 0.4);
     box-shadow: 0 2px 12px rgba(13, 24, 138, 0.14);

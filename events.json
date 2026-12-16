@@ -1646,5 +1646,159 @@
       "social-ride",
       "party"
     ]
+  },
+  {
+    "id": "2027-maap-specialized-adl27-ride-1-windy-point",
+    "title": "MAAP x Specialized ADL27 Ride 1: Windy Point",
+    "category": "Community Rides",
+    "type": "Participation Ride",
+    "date": "2027-01-19",
+    "start_time": "07:30",
+    "end_time": "11:00",
+    "status": "scheduled",
+    "location": "63 Light Square, Adelaide, SA",
+    "coords": "-34.9255,138.5943",
+    "brand_colors": {
+      "accent": "#DC2626",
+      "accent_secondary": "#EC4899",
+      "contrast": "#111827",
+      "contrast_secondary": "#DC2626"
+    },
+    "description": "55km, 765m elevation via Windy Point, Humpty, and Cherry Gardens; meet 7:30am, roll 8:00am from 63 Light Square; Niccolo pre-ride coffee, PILLAR support, and post-ride recovery drinks. Fast Tempo 28km/h+; Social 25km/h+.",
+    "route_url": "https://www.strava.com/routes/3539426398084888208",
+    "route_label": "Strava Route",
+    "external_link": "https://www.eventbrite.com.au/e/adl27-ride-1-windy-point-tuesday-19th-jan-2027-tickets-2006237953726?aff=ebdsoporgprofile",
+    "external_link_label": "Eventbrite Tickets",
+    "organizer_url": "https://www.eventbrite.com.au/o/maap-x-specialized-57618373943",
+    "tags": [
+      "social-ride",
+      "group-ride",
+      "participation",
+      "coffee",
+      "adelaide-hills"
+    ]
+  },
+  {
+    "id": "2027-maap-specialized-adl27-ride-2-corkscrew",
+    "title": "MAAP x Specialized ADL27 Ride 2: Corkscrew",
+    "category": "Community Rides",
+    "type": "Participation Ride",
+    "date": "2027-01-20",
+    "start_time": "07:30",
+    "end_time": "11:00",
+    "status": "scheduled",
+    "location": "63 Light Square, Adelaide, SA",
+    "coords": "-34.9255,138.5943",
+    "brand_colors": {
+      "accent": "#DC2626",
+      "accent_secondary": "#EC4899",
+      "contrast": "#111827",
+      "contrast_secondary": "#DC2626"
+    },
+    "description": "53km, 804m elevation taking on Corkscrew Road and descending Norton Summit; meet 7:30am, roll 8:00am from 63 Light Square; Niccolo pre-ride coffee, PILLAR support, and post-ride recovery drinks. Fast Tempo 28km/h+; Social 25km/h+.",
+    "route_url": "https://www.strava.com/routes/3539426398082932368",
+    "route_label": "Strava Route",
+    "external_link": "https://www.eventbrite.com.au/e/adl27-ride-2-corkscrew-wednesday-20th-jan-2027-tickets-2006815932476?aff=ebdsoporgprofile",
+    "external_link_label": "Eventbrite Tickets",
+    "organizer_url": "https://www.eventbrite.com.au/o/maap-x-specialized-57618373943",
+    "tags": [
+      "social-ride",
+      "group-ride",
+      "participation",
+      "coffee",
+      "adelaide-hills"
+    ]
+  },
+  {
+    "id": "2027-maap-specialized-adl27-ride-3-greenhill-norton",
+    "title": "MAAP x Specialized ADL27 Ride 3: Greenhill > Norton",
+    "category": "Community Rides",
+    "type": "Participation Ride",
+    "date": "2027-01-21",
+    "start_time": "07:30",
+    "end_time": "10:30",
+    "status": "scheduled",
+    "location": "63 Light Square, Adelaide, SA",
+    "coords": "-34.9255,138.5943",
+    "brand_colors": {
+      "accent": "#DC2626",
+      "accent_secondary": "#EC4899",
+      "contrast": "#111827",
+      "contrast_secondary": "#DC2626"
+    },
+    "description": "37km, 626m elevation via Greenhill Road and Norton Summit; meet 7:30am, roll 8:00am from 63 Light Square; Niccolo pre-ride coffee, PILLAR support, and post-ride recovery drinks. Fast Tempo 28km/h+; Social 25km/h+.",
+    "route_url": "https://www.strava.com/routes/3549564814384629748",
+    "route_label": "Strava Route",
+    "external_link": "https://www.eventbrite.com.au/e/adl27-ride-3-greenhill-norton-thursday-21st-jan-2027-tickets-2006815967581?aff=ebdsoporgprofile",
+    "external_link_label": "Eventbrite Tickets",
+    "organizer_url": "https://www.eventbrite.com.au/o/maap-x-specialized-57618373943",
+    "tags": [
+      "social-ride",
+      "group-ride",
+      "participation",
+      "coffee",
+      "adelaide-hills"
+    ]
+  },
+  {
+    "id": "2027-maap-specialized-adl27-ride-4-norton-montacute",
+    "title": "MAAP x Specialized ADL27 Ride 4: Norton > Montacute",
+    "category": "Community Rides",
+    "type": "Participation Ride",
+    "date": "2027-01-22",
+    "start_time": "07:30",
+    "end_time": "11:00",
+    "status": "scheduled",
+    "location": "63 Light Square, Adelaide, SA",
+    "coords": "-34.9255,138.5943",
+    "brand_colors": {
+      "accent": "#DC2626",
+      "accent_secondary": "#EC4899",
+      "contrast": "#111827",
+      "contrast_secondary": "#DC2626"
+    },
+    "description": "45km, 635m elevation via Norton Summit, Ashton, and Montacute descent; meet 7:30am, roll 8:00am from 63 Light Square; Niccolo pre-ride coffee, PILLAR support, and post-ride recovery drinks. Fast Tempo 28km/h+; Social 25km/h+.",
+    "route_url": "https://www.strava.com/routes/3381142732727686310",
+    "route_label": "Strava Route",
+    "external_link": "https://www.eventbrite.com.au/e/adl27-ride-4-norton-montacute-friday-22nd-jan-2027-tickets-2006816015725?aff=ebdsoporgprofile",
+    "external_link_label": "Eventbrite Tickets",
+    "organizer_url": "https://www.eventbrite.com.au/o/maap-x-specialized-57618373943",
+    "tags": [
+      "social-ride",
+      "group-ride",
+      "participation",
+      "coffee",
+      "adelaide-hills"
+    ]
+  },
+  {
+    "id": "2027-maap-specialized-adl27-ride-5-willunga-pilgrimage",
+    "title": "MAAP x Specialized ADL27 Ride 5: Willunga Pilgrimage",
+    "category": "Community Rides",
+    "type": "Participation Ride",
+    "date": "2027-01-23",
+    "start_time": "07:30",
+    "end_time": "13:30",
+    "status": "scheduled",
+    "location": "63 Light Square, Adelaide, SA",
+    "coords": "-34.9255,138.5943",
+    "brand_colors": {
+      "accent": "#DC2626",
+      "accent_secondary": "#EC4899",
+      "contrast": "#111827",
+      "contrast_secondary": "#DC2626"
+    },
+    "description": "124km, 1,802m elevation including suggested return; ONE-WAY SUPPORTED ride finishing in Willunga—no organised bunch, ride leaders, or support vehicle on the return to Adelaide. Meet 7:30am, roll 8:00am from 63 Light Square; Niccolo pre-ride coffee, PILLAR support, and post-ride recovery drinks. Pace references: Fast Tempo 28km/h+; Social 25km/h+ (no organised bunch or ride leaders on this ride).",
+    "route_url": "https://www.strava.com/routes/3428565246829305472",
+    "route_label": "Strava Route",
+    "external_link": "https://www.eventbrite.com.au/e/adl27-ride-5-willunga-pilgrimage-saturday-23rd-jan-2027-tickets-2006816142103?aff=ebdsoporgprofile",
+    "external_link_label": "Eventbrite Tickets",
+    "organizer_url": "https://www.eventbrite.com.au/o/maap-x-specialized-57618373943",
+    "tags": [
+      "social-ride",
+      "group-ride",
+      "participation",
+      "coffee"
+    ]
   }
 ]

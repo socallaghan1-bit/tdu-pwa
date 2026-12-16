@@ -2118,6 +2118,7 @@ function createEventCardHTML(event, eventId, isSaved) {
     const endTime = event.end_time || '';
     const description = event.description || '';
     const routeUrl = getSafeExternalUrl(event.route_url);
+    const externalUrl = getSafeExternalUrl(event.external_link);
     const rideWithGpsLink = renderRideWithGpsLink(event, eventId);
     const subtitle = String(event.subtitle || '').trim();
     const weatherText = event.weather || 'TBC';
@@ -2190,6 +2191,7 @@ function createEventCardHTML(event, eventId, isSaved) {
                     <i class="fas fa-map-location-dot" aria-hidden="true"></i> Show on Map
                 </button>
                 ${routeUrl && !rideWithGpsLink ? `<a href="${escapeHTML(routeUrl)}" target="_blank" rel="noopener" class="btn btn-route-link" onclick="trackEventAction('open_route_link', '${escapeHTML(eventId)}')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg> ${escapeHTML(event.route_label || 'Route Details')}</a>` : ''}
+                ${externalUrl && externalUrl !== routeUrl ? `<a href="${escapeHTML(externalUrl)}" target="_blank" rel="noopener" class="btn btn-route-link" onclick="trackEventAction('open_external_link', '${escapeHTML(eventId)}')"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg> ${escapeHTML(String(event.external_link_label || 'Event Details'))}</a>` : ''}
             </div>
 
             <details class="card-details-toggle">
