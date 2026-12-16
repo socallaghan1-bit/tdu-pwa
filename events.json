@@ -2022,6 +2022,35 @@
     ]
   },
   {
+    "id": "2027-specialized-tarmac-sl9-test-ride",
+    "title": "ADL2027 | Test Ride Tarmac SL9",
+    "subtitle": "Specialized Australia",
+    "category": "Festival",
+    "type": "Test Ride",
+    "date": "2027-01-19",
+    "start_time": "09:00",
+    "end_time": "14:00",
+    "status": "scheduled",
+    "location": "63 Light Square, Adelaide, SA (ADL27 Pop-Up)",
+    "coords": "-34.9255,138.5943",
+    "brand_logo": "icons/specialized.webp",
+    "description": "Test ride the Tarmac SL9 around the Adelaide Hills with demo route options (Short 40 km, Medium 60 km, Long 80 km), or your own Adelaide Hills test route. From A$25 (bookings required). Bike collection from 9:00 AM and return by 2:00 PM. Bring helmet, shoes, pedals and ID.",
+    "card_summary": "Collect your Tarmac SL9 from 9:00 AM and return it by 2:00 PM. Bring helmet, shoes, pedals and ID.",
+    "highlights": [
+      {
+        "label": "From A$25 (bookings required)",
+        "detail": "Short 40 km / Medium 60 km / Long 80 km, or your own Adelaide Hills test route."
+      }
+    ],
+    "external_link": "https://www.eventbrite.com.au/cc/adl2027-test-ride-a-specialized-tarmac-sl9-4895065/",
+    "external_link_label": "Book Test Ride (Eventbrite)",
+    "tags": [
+      "participation",
+      "test-ride",
+      "adelaide-hills"
+    ]
+  },
+  {
     "id": "2027-maap-specialized-adl27-ride-1-windy-point",
     "title": "MAAP x Specialized ADL27 Ride 1: Windy Point",
     "category": "Bunchies",

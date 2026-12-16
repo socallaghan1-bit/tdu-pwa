@@ -2167,7 +2167,7 @@ function createEventCardHTML(event, eventId, isSaved) {
     const endTime = event.end_time || '';
     const description = event.description || '';
     const rideStatStrip = renderRideStatStrip(event);
-    const cardSummary = rideStatStrip && typeof event.card_summary === 'string' && event.card_summary.trim()
+    const cardSummary = (rideStatStrip || event.type === 'Test Ride') && typeof event.card_summary === 'string' && event.card_summary.trim()
         ? event.card_summary.trim()
         : description;
     const routeUrl = getSafeExternalUrl(event.route_url);
