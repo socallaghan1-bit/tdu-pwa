@@ -948,11 +948,11 @@ header {
 }
 
 .event-card--tdu-stage {
-    --event-accent: #C87D28;
-    --event-accent-secondary: #D98A2B;
-    --event-contrast: #1D4ED8;
-    --event-contrast-secondary: #1E3A8A;
-    --event-background: #EFF6FF;
+    --event-accent: #D98A2B;
+    --event-accent-secondary: #C87D28;
+    --event-contrast: #F4F2EB;
+    --event-contrast-secondary: #1D4ED8;
+    --event-background: #141416;
 }
 
 .event-card--oceania {
@@ -1014,6 +1014,103 @@ header {
     background: var(--event-accent);
     border-color: var(--event-accent);
     color: #FFFFFF;
+}
+
+.ride-stat-strip {
+    display: grid;
+    gap: 7px;
+    margin: 0 0 14px;
+}
+
+.event-full-notes {
+    margin: 8px 0 12px;
+}
+
+.ride-stat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ride-stat-pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    padding: 4px 9px;
+    border: 1px solid var(--event-accent-secondary, var(--border));
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--event-contrast, var(--text-dark));
+    font-size: 0.7rem;
+    white-space: nowrap;
+}
+
+.ride-stat-pill > span {
+    opacity: 0.78;
+    font-weight: 600;
+}
+
+.ride-stat-pill strong {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+}
+
+.ride-parcours {
+    margin: 0;
+    overflow: hidden;
+    color: var(--event-contrast, var(--text-dark));
+    font-size: 0.77rem;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ride-stats-qualifier {
+    margin: 0;
+    color: var(--event-contrast, var(--text-dark));
+    font-size: 0.72rem;
+}
+
+.ride-parcours strong {
+    color: var(--event-accent, var(--primary));
+}
+
+.ride-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 28px;
+}
+
+.ride-profile__caption {
+    flex: 0 0 auto;
+    max-width: 60%;
+    overflow: hidden;
+    color: var(--text-light);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ride-profile__svg {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    height: 28px;
+    overflow: visible;
+}
+
+.ride-profile__line {
+    fill: none;
+    stroke: var(--event-accent, var(--primary));
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
 }
 
 .event-card--pedla {
@@ -2988,7 +3085,11 @@ header {
     .event-card--brand-accent .event-subtitle,
     .event-card--brand-accent .event-stat strong,
     .event-card--brand-accent .details-summary-btn,
-    .event-card--brand-accent .event-badges .tag {
+    .event-card--brand-accent .event-badges .tag,
+    .event-card--brand-accent .ride-stat-pill,
+    .event-card--brand-accent .ride-stats-qualifier,
+    .event-card--brand-accent .ride-parcours,
+    .event-card--brand-accent .ride-profile__caption {
         color: #f4f2eb;
     }
     .event-card--brand-accent .fav-btn.saved { color: #f4f2eb !important; }
@@ -3007,6 +3108,69 @@ header {
     .details-summary-btn:hover { background: #33363c; color: #fff; }
     .modal-sub, .recommendation-card p, .placeholder-card { color: var(--text-light); }
     .insight-card.suggestion { color: #17191c; }
+}
+
+.event-card.event-card--tdu-stage {
+    border-color: #1D4ED8;
+    background-color: #141416;
+    color: #F4F2EB;
+}
+
+.event-card--tdu-stage .event-date-line,
+.event-card--tdu-stage .event-meta i {
+    color: #D98A2B;
+}
+
+.event-card--tdu-stage .event-title,
+.event-card--tdu-stage .event-meta,
+.event-card--tdu-stage .event-weather,
+.event-card--tdu-stage .event-desc,
+.event-card--tdu-stage .event-subtitle,
+.event-card--tdu-stage .event-stat strong,
+.event-card--tdu-stage .details-summary-btn {
+    color: #F4F2EB;
+}
+
+.event-card--tdu-stage .event-badges .tag,
+.event-card--tdu-stage .lifecycle-badge {
+    background: #1D4ED8;
+    border: 1px solid #2563EB;
+    color: #FFFFFF;
+}
+
+.event-card--tdu-stage .fav-btn,
+.event-card--tdu-stage .card-primary-actions .btn,
+.event-card--tdu-stage .secondary-actions-grid .btn {
+    background: #1D4ED8;
+    border-color: #D98A2B !important;
+    color: #FFFFFF;
+}
+
+.event-card--tdu-stage .fav-btn.saved {
+    color: #FFFFFF !important;
+}
+
+.event-card--tdu-stage .card-primary-actions .btn:hover,
+.event-card--tdu-stage .card-primary-actions .btn:focus-visible,
+.event-card--tdu-stage .secondary-actions-grid .btn:hover,
+.event-card--tdu-stage .secondary-actions-grid .btn:focus-visible,
+.event-card--tdu-stage .fav-btn:hover,
+.event-card--tdu-stage .fav-btn:focus-visible {
+    background: #2563EB;
+    color: #FFFFFF;
+}
+
+.event-card--tdu-stage .card-primary-actions .btn:focus-visible,
+.event-card--tdu-stage .secondary-actions-grid .btn:focus-visible,
+.event-card--tdu-stage .fav-btn:focus-visible {
+    outline: 2px solid #D98A2B;
+    outline-offset: 2px;
+}
+
+.event-card--tdu-stage .details-summary-btn:hover,
+.event-card--tdu-stage .details-summary-btn:focus-visible {
+    background: #1E3A8A;
+    color: #FFFFFF;
 }
 
 @media (max-width: 899px) {

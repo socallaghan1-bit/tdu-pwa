@@ -5,10 +5,11 @@
     "category": "Race Stages",
     "type": "Race Stage",
     "brand_colors": {
-      "accent": "#C87D28",
-      "accent_secondary": "#D98A2B",
-      "contrast": "#1D4ED8",
-      "contrast_secondary": "#1E3A8A"
+      "accent": "#D98A2B",
+      "accent_secondary": "#C87D28",
+      "contrast": "#F4F2EB",
+      "contrast_secondary": "#1D4ED8",
+      "background": "#141416"
     },
     "date": "2027-01-19",
     "start_time": "10:40",
@@ -82,10 +83,11 @@
     "category": "Race Stages",
     "type": "Race Stage",
     "brand_colors": {
-      "accent": "#C87D28",
-      "accent_secondary": "#D98A2B",
-      "contrast": "#1D4ED8",
-      "contrast_secondary": "#1E3A8A"
+      "accent": "#D98A2B",
+      "accent_secondary": "#C87D28",
+      "contrast": "#F4F2EB",
+      "contrast_secondary": "#1D4ED8",
+      "background": "#141416"
     },
     "date": "2027-01-20",
     "start_time": "10:40",
@@ -164,10 +166,11 @@
     "category": "Race Stages",
     "type": "Race Stage",
     "brand_colors": {
-      "accent": "#C87D28",
-      "accent_secondary": "#D98A2B",
-      "contrast": "#1D4ED8",
-      "contrast_secondary": "#1E3A8A"
+      "accent": "#D98A2B",
+      "accent_secondary": "#C87D28",
+      "contrast": "#F4F2EB",
+      "contrast_secondary": "#1D4ED8",
+      "background": "#141416"
     },
     "featured": true,
     "featured_priority": 1,
@@ -259,10 +262,11 @@
     "category": "Race Stages",
     "type": "Race Stage",
     "brand_colors": {
-      "accent": "#C87D28",
-      "accent_secondary": "#D98A2B",
-      "contrast": "#1D4ED8",
-      "contrast_secondary": "#1E3A8A"
+      "accent": "#D98A2B",
+      "accent_secondary": "#C87D28",
+      "contrast": "#F4F2EB",
+      "contrast_secondary": "#1D4ED8",
+      "background": "#141416"
     },
     "date": "2027-01-22",
     "start_time": "10:40",
@@ -356,10 +360,11 @@
     "category": "Race Stages",
     "type": "Race Stage",
     "brand_colors": {
-      "accent": "#C87D28",
-      "accent_secondary": "#D98A2B",
-      "contrast": "#1D4ED8",
-      "contrast_secondary": "#1E3A8A"
+      "accent": "#D98A2B",
+      "accent_secondary": "#C87D28",
+      "contrast": "#F4F2EB",
+      "contrast_secondary": "#1D4ED8",
+      "background": "#141416"
     },
     "date": "2027-01-22",
     "start_time": "12:10",
@@ -452,10 +457,11 @@
     "category": "Race Stages",
     "type": "Race Stage",
     "brand_colors": {
-      "accent": "#C87D28",
-      "accent_secondary": "#D98A2B",
-      "contrast": "#1D4ED8",
-      "contrast_secondary": "#1E3A8A"
+      "accent": "#D98A2B",
+      "accent_secondary": "#C87D28",
+      "contrast": "#F4F2EB",
+      "contrast_secondary": "#1D4ED8",
+      "background": "#141416"
     },
     "featured": true,
     "featured_priority": 2,
@@ -531,10 +537,11 @@
     "category": "Race Stages",
     "type": "Race Stage",
     "brand_colors": {
-      "accent": "#C87D28",
-      "accent_secondary": "#D98A2B",
-      "contrast": "#1D4ED8",
-      "contrast_secondary": "#1E3A8A"
+      "accent": "#D98A2B",
+      "accent_secondary": "#C87D28",
+      "contrast": "#F4F2EB",
+      "contrast_secondary": "#1D4ED8",
+      "background": "#141416"
     },
     "featured": true,
     "featured_priority": 3,
@@ -611,10 +618,11 @@
     "category": "Race Stages",
     "type": "Race Stage",
     "brand_colors": {
-      "accent": "#C87D28",
-      "accent_secondary": "#D98A2B",
-      "contrast": "#1D4ED8",
-      "contrast_secondary": "#1E3A8A"
+      "accent": "#D98A2B",
+      "accent_secondary": "#C87D28",
+      "contrast": "#F4F2EB",
+      "contrast_secondary": "#1D4ED8",
+      "background": "#141416"
     },
     "date": "2027-01-24",
     "start_time": "10:40",
@@ -687,10 +695,11 @@
     "category": "Race Stages",
     "type": "Race Stage",
     "brand_colors": {
-      "accent": "#C87D28",
-      "accent_secondary": "#D98A2B",
-      "contrast": "#1D4ED8",
-      "contrast_secondary": "#1E3A8A"
+      "accent": "#D98A2B",
+      "accent_secondary": "#C87D28",
+      "contrast": "#F4F2EB",
+      "contrast_secondary": "#1D4ED8",
+      "background": "#141416"
     },
     "date": "2027-01-24",
     "start_time": "12:10",
@@ -1079,7 +1088,32 @@
       "bunchies",
       "coffee",
       "hills"
-    ]
+    ],
+    "distanceKm": 47.1,
+    "elevationM": 665,
+    "difficulty": "Rolling",
+    "rollTime": "07:30",
+    "parcours": "Rolling hills at intermediate pace.",
+    "card_summary": "Opening ride led by Mood; 2gether coffee.",
+    "elevationProfile": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      18,
+      24,
+      28,
+      26,
+      22,
+      18,
+      15,
+      11,
+      8,
+      5,
+      3
+    ],
+    "elevationProfileType": "illustrative"
   },
   {
     "id": "2027-pedla-quoc-tshirt-press",
@@ -1147,7 +1181,32 @@
       "climbing",
       "hills",
       "coffee"
-    ]
+    ],
+    "distanceKm": 54.1,
+    "elevationM": 862,
+    "difficulty": "Challenging",
+    "rollTime": "07:30",
+    "parcours": "Steep climbs at tempo pace.",
+    "card_summary": "Supported by She Peaks.",
+    "elevationProfile": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      18,
+      24,
+      28,
+      26,
+      22,
+      18,
+      15,
+      11,
+      8,
+      5,
+      3
+    ],
+    "elevationProfileType": "illustrative"
   },
   {
     "id": "2027-pedla-speaker-claudia-marcks",
@@ -1195,7 +1254,32 @@
       "coastal",
       "hills",
       "social"
-    ]
+    ],
+    "distanceKm": 55.7,
+    "elevationM": 546,
+    "difficulty": "Rolling",
+    "rollTime": "07:30",
+    "parcours": "Rolling hills at social pace.",
+    "card_summary": "Supported by Quoc with free post-ride coffee.",
+    "elevationProfile": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      18,
+      24,
+      28,
+      26,
+      22,
+      18,
+      15,
+      11,
+      8,
+      5,
+      3
+    ],
+    "elevationProfileType": "illustrative"
   },
   {
     "id": "2027-pedla-speaker-quoc-pham",
@@ -1241,7 +1325,32 @@
       "climbing",
       "hills",
       "coffee"
-    ]
+    ],
+    "distanceKm": 45.9,
+    "elevationM": 813,
+    "difficulty": "Climbing",
+    "rollTime": "07:30",
+    "parcours": "One long climb up Mount Lofty at social pace.",
+    "card_summary": "Pedla Local Loops.",
+    "elevationProfile": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      18,
+      24,
+      28,
+      26,
+      22,
+      18,
+      15,
+      11,
+      8,
+      5,
+      3
+    ],
+    "elevationProfileType": "illustrative"
   },
   {
     "id": "2027-pedla-speaker-max-gawn",
@@ -1289,7 +1398,32 @@
       "flat",
       "fast",
       "coffee"
-    ]
+    ],
+    "distanceKm": 41.7,
+    "elevationM": 96,
+    "difficulty": "Rolling",
+    "rollTime": "07:30",
+    "parcours": "Flat and fast coastal loop.",
+    "card_summary": "Closing ride supported by Mood.",
+    "elevationProfile": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      18,
+      24,
+      28,
+      26,
+      22,
+      18,
+      15,
+      11,
+      8,
+      5,
+      3
+    ],
+    "elevationProfileType": "illustrative"
   },
   {
     "id": "2027-pedla-closing-party",
@@ -1334,7 +1468,12 @@
       "bunchies",
       "participation",
       "coffee"
-    ]
+    ],
+    "distanceKm": 30,
+    "elevationM": null,
+    "difficulty": "Social",
+    "parcours": "No-drop group ride; banner notes Grange Jetty and copy mentions Henley Beach.",
+    "card_summary": "Coffee and pastries ride presented by Winspace with MOOD and Infusion Network Meridian."
   },
   {
     "id": "2027-womens-social-spin",
@@ -1400,7 +1539,34 @@
       "gravel",
       "bunchies",
       "adelaide-hills"
-    ]
+    ],
+    "distanceKm": 100,
+    "elevationM": 2000,
+    "difficulty": "Big Day",
+    "rollTime": "07:30",
+    "parcours": "Up to 10 hidden checkpoints in the Adelaide Hills.",
+    "card_summary": "Locations revealed at rollout. $99 entry (100 spots).",
+    "statsApproximate": true,
+    "statsQualifier": "Approximate full challenge",
+    "elevationProfile": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      18,
+      24,
+      28,
+      26,
+      22,
+      18,
+      15,
+      11,
+      8,
+      5,
+      3
+    ],
+    "elevationProfileType": "illustrative"
   },
   {
     "id": "2027-golden-gravtime",
@@ -1484,7 +1650,32 @@
     "tags": [
       "bunchies",
       "participation"
-    ]
+    ],
+    "distanceKm": 80,
+    "elevationM": 240,
+    "difficulty": "Rolling",
+    "rollTime": "08:00",
+    "parcours": "Coastal route from Warehouse 16.",
+    "card_summary": "Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
+    "elevationProfile": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      18,
+      24,
+      28,
+      26,
+      22,
+      18,
+      15,
+      11,
+      8,
+      5,
+      3
+    ],
+    "elevationProfileType": "illustrative"
   },
   {
     "id": "2027-trackhouse-daily-ride-barossa",
@@ -1502,11 +1693,36 @@
       "contrast": "#FFFFFF",
       "contrast_secondary": "#FF451A"
     },
-    "description": "Barossa route out of Warehouse 16 (meet 7:30am, roll 8am); longer/hilly day out—verify final distance/route details before locking. Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
+    "description": "Barossa route out of Warehouse 16 (meet 7:30am, roll 8am); longer/hilly day out—verify final route details before locking. Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
+    "card_summary": "Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
+    "distanceKm": 140,
+    "elevationM": 1430,
+    "difficulty": "Big Day",
+    "rollTime": "08:00",
+    "parcours": "A longer, hilly Barossa route; final route TBC.",
+    "elevationProfile": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      18,
+      24,
+      28,
+      26,
+      22,
+      18,
+      15,
+      11,
+      8,
+      5,
+      3
+    ],
     "tags": [
       "bunchies",
       "participation"
-    ]
+    ],
+    "elevationProfileType": "illustrative"
   },
   {
     "id": "2027-trackhouse-daily-ride-gorge",
@@ -1524,11 +1740,36 @@
       "contrast": "#FFFFFF",
       "contrast_secondary": "#FF451A"
     },
-    "description": "Gorge route out of Warehouse 16 (meet 7:30am, roll 8am); verify final distance/route details before locking. Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
+    "description": "Gorge route out of Warehouse 16 (meet 7:30am, roll 8am); verify final route details before locking. Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
     "tags": [
       "bunchies",
       "participation"
-    ]
+    ],
+    "distanceKm": 80,
+    "elevationM": 1220,
+    "difficulty": "Climbing",
+    "rollTime": "08:00",
+    "parcours": "Gorge route; final route TBC.",
+    "card_summary": "Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
+    "elevationProfile": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      18,
+      24,
+      28,
+      26,
+      22,
+      18,
+      15,
+      11,
+      8,
+      5,
+      3
+    ],
+    "elevationProfileType": "illustrative"
   },
   {
     "id": "2027-trackhouse-daily-ride-norton",
@@ -1546,11 +1787,36 @@
       "contrast": "#FFFFFF",
       "contrast_secondary": "#FF451A"
     },
-    "description": "Norton route out of Warehouse 16 (meet 7:30am, roll 8am); verify final distance/route details before locking. Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
+    "description": "Norton route out of Warehouse 16 (meet 7:30am, roll 8am); verify final route details before locking. Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
     "tags": [
       "bunchies",
       "participation"
-    ]
+    ],
+    "distanceKm": 70,
+    "elevationM": 1060,
+    "difficulty": "Climbing",
+    "rollTime": "08:00",
+    "parcours": "Norton route; final route TBC.",
+    "card_summary": "Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
+    "elevationProfile": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      18,
+      24,
+      28,
+      26,
+      22,
+      18,
+      15,
+      11,
+      8,
+      5,
+      3
+    ],
+    "elevationProfileType": "illustrative"
   },
   {
     "id": "2027-trackhouse-daily-ride-willunga",
@@ -1568,11 +1834,36 @@
       "contrast": "#FFFFFF",
       "contrast_secondary": "#FF451A"
     },
-    "description": "Willunga route out of Warehouse 16 (meet 7:30am, roll 8am); big distance/climbing day—verify final distance/route details before locking. Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
+    "description": "Willunga route out of Warehouse 16 (meet 7:30am, roll 8am); big distance/climbing day—verify final route details before locking. Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
     "tags": [
       "bunchies",
       "participation"
-    ]
+    ],
+    "distanceKm": 110,
+    "elevationM": 1210,
+    "difficulty": "Big Day",
+    "rollTime": "08:00",
+    "parcours": "Willunga route; final route TBC.",
+    "card_summary": "Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
+    "elevationProfile": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      18,
+      24,
+      28,
+      26,
+      22,
+      18,
+      15,
+      11,
+      8,
+      5,
+      3
+    ],
+    "elevationProfileType": "illustrative"
   },
   {
     "id": "2027-trackhouse-daily-ride-stirling",
@@ -1590,11 +1881,36 @@
       "contrast": "#FFFFFF",
       "contrast_secondary": "#FF451A"
     },
-    "description": "Stirling route out of Warehouse 16 (meet 7:30am, roll 8am); verify final distance/route details before locking. Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
+    "description": "Stirling route out of Warehouse 16 (meet 7:30am, roll 8am); verify final route details before locking. Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
     "tags": [
       "bunchies",
       "participation"
-    ]
+    ],
+    "distanceKm": 60,
+    "elevationM": 1150,
+    "difficulty": "Climbing",
+    "rollTime": "08:00",
+    "parcours": "Stirling route; final route TBC.",
+    "card_summary": "Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
+    "elevationProfile": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      18,
+      24,
+      28,
+      26,
+      22,
+      18,
+      15,
+      11,
+      8,
+      5,
+      3
+    ],
+    "elevationProfileType": "illustrative"
   },
   {
     "id": "2027-trackhouse-port-adelaide-nightshift",
@@ -1690,7 +2006,32 @@
       "participation",
       "coffee",
       "adelaide-hills"
-    ]
+    ],
+    "distanceKm": 55,
+    "elevationM": 765,
+    "difficulty": "Climbing",
+    "rollTime": "08:00",
+    "parcours": "Via Windy Point, Humpty, and Cherry Gardens.",
+    "card_summary": "Niccolo pre-ride coffee, PILLAR support, and post-ride recovery drinks. Fast Tempo 28km/h+; Social 25km/h+.",
+    "elevationProfile": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      18,
+      24,
+      28,
+      26,
+      22,
+      18,
+      15,
+      11,
+      8,
+      5,
+      3
+    ],
+    "elevationProfileType": "illustrative"
   },
   {
     "id": "2027-maap-specialized-adl27-ride-2-corkscrew",
@@ -1710,6 +2051,30 @@
       "contrast_secondary": "#DC2626"
     },
     "description": "53km, 804m elevation taking on Corkscrew Road and descending Norton Summit; meet 7:30am, roll 8:00am from 63 Light Square; Niccolo pre-ride coffee, PILLAR support, and post-ride recovery drinks. Fast Tempo 28km/h+; Social 25km/h+.",
+    "card_summary": "Niccolo pre-ride coffee, PILLAR support, and post-ride recovery drinks. Fast Tempo 28km/h+; Social 25km/h+.",
+    "distanceKm": 53,
+    "elevationM": 804,
+    "difficulty": "Challenging",
+    "rollTime": "08:00",
+    "parcours": "Corkscrew Road climb and Norton Summit descent.",
+    "elevationProfile": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      18,
+      24,
+      28,
+      26,
+      22,
+      18,
+      15,
+      11,
+      8,
+      5,
+      3
+    ],
     "route_url": "https://www.strava.com/routes/3539426398082932368",
     "route_label": "Strava Route",
     "external_link": "https://www.eventbrite.com.au/e/adl27-ride-2-corkscrew-wednesday-20th-jan-2027-tickets-2006815932476?aff=ebdsoporgprofile",
@@ -1720,7 +2085,8 @@
       "participation",
       "coffee",
       "adelaide-hills"
-    ]
+    ],
+    "elevationProfileType": "illustrative"
   },
   {
     "id": "2027-maap-specialized-adl27-ride-3-greenhill-norton",
@@ -1750,7 +2116,32 @@
       "participation",
       "coffee",
       "adelaide-hills"
-    ]
+    ],
+    "distanceKm": 37,
+    "elevationM": 626,
+    "difficulty": "Climbing",
+    "rollTime": "08:00",
+    "parcours": "Via Greenhill Road and Norton Summit.",
+    "card_summary": "Niccolo pre-ride coffee, PILLAR support, and post-ride recovery drinks. Fast Tempo 28km/h+; Social 25km/h+.",
+    "elevationProfile": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      18,
+      24,
+      28,
+      26,
+      22,
+      18,
+      15,
+      11,
+      8,
+      5,
+      3
+    ],
+    "elevationProfileType": "illustrative"
   },
   {
     "id": "2027-maap-specialized-adl27-ride-4-norton-montacute",
@@ -1780,7 +2171,32 @@
       "participation",
       "coffee",
       "adelaide-hills"
-    ]
+    ],
+    "distanceKm": 45,
+    "elevationM": 635,
+    "difficulty": "Climbing",
+    "rollTime": "08:00",
+    "parcours": "Via Norton Summit and Ashton, descending Montacute.",
+    "card_summary": "Niccolo pre-ride coffee, PILLAR support, and post-ride recovery drinks. Fast Tempo 28km/h+; Social 25km/h+.",
+    "elevationProfile": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      18,
+      24,
+      28,
+      26,
+      22,
+      18,
+      15,
+      11,
+      8,
+      5,
+      3
+    ],
+    "elevationProfileType": "illustrative"
   },
   {
     "id": "2027-maap-specialized-adl27-ride-5-willunga-pilgrimage",
@@ -1809,6 +2225,32 @@
       "bunchies",
       "participation",
       "coffee"
-    ]
+    ],
+    "distanceKm": 124,
+    "elevationM": 1802,
+    "difficulty": "Big Day",
+    "rollTime": "08:00",
+    "parcours": "Route to Willunga with a suggested return.",
+    "statsQualifier": "Distance and climbing include the suggested return.",
+    "card_summary": "ONE-WAY SUPPORTED ride finishing in Willunga; no organised bunch, ride leaders, or support vehicle on the return to Adelaide. Niccolo pre-ride coffee, PILLAR support, and post-ride recovery drinks. Pace references: Fast Tempo 28km/h+; Social 25km/h+ (no organised bunch or ride leaders on this ride).",
+    "elevationProfile": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      18,
+      24,
+      28,
+      26,
+      22,
+      18,
+      15,
+      11,
+      8,
+      5,
+      3
+    ],
+    "elevationProfileType": "illustrative"
   }
 ]

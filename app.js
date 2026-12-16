@@ -2109,6 +2109,66 @@ function getEventBrandColorStyle(event) {
     ].join('; ') + ';';
 }
 
+function renderRideStatStrip(event) {
+    if (!event || typeof event !== 'object') return '';
+    const statKeys = ['distanceKm', 'elevationM', 'difficulty', 'rollTime', 'parcours', 'elevationProfile'];
+    if (!statKeys.some((key) => event[key] !== undefined && event[key] !== null && event[key] !== '')) return '';
+
+    const formatMetric = (value, unit) => {
+        if (value === undefined || value === null || value === '') return 'TBC';
+        const numericValue = Number(value);
+        if (!Number.isFinite(numericValue) || numericValue <= 0) return 'TBC';
+        const formattedValue = Number.isInteger(numericValue) ? String(numericValue) : String(Number(numericValue.toFixed(1)));
+        return `${event.statsApproximate === true ? '≈' : ''}${formattedValue} ${unit}`;
+    };
+    const difficulty = String(event.difficulty || '').trim() || 'TBC';
+    const rollTime = String(event.rollTime || '').trim() || 'TBC';
+    const parcours = String(event.parcours || '').trim();
+    const profile = Array.isArray(event.elevationProfile)
+        && event.elevationProfile.length === 16
+        && event.elevationProfile.every((height) => typeof height === 'number' && Number.isFinite(height))
+        ? event.elevationProfile
+        : null;
+    const profileMarkup = profile ? (() => {
+        const minHeight = Math.min(...profile);
+        const heightRange = Math.max(...profile) - minHeight || 1;
+        const points = profile.map((height, index) => {
+            const x = (index / (profile.length - 1)) * 144;
+            const y = 29 - ((height - minHeight) / heightRange) * 22;
+            return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+        const hasKnownElevation = Number.isFinite(Number(event.elevationM)) && Number(event.elevationM) > 0;
+        const caption = event.elevationProfileType === 'illustrative'
+            ? 'Illustration only — not route data'
+            : hasKnownElevation ? 'Schematic elevation profile' : 'Indicative profile (route TBC)';
+        const accessibleCaption = event.elevationProfileType === 'illustrative'
+            ? 'Illustrative elevation graphic only; not actual route elevation data'
+            : hasKnownElevation ? caption : 'Indicative elevation profile; route details to be confirmed';
+        return `
+            <div class="ride-profile" role="img" aria-label="${escapeHTML(accessibleCaption)}">
+                <span class="ride-profile__caption">${escapeHTML(caption)}</span>
+                <svg class="ride-profile__svg" viewBox="0 0 144 36" preserveAspectRatio="none" aria-hidden="true">
+                    <polyline class="ride-profile__line" points="${points}"></polyline>
+                </svg>
+            </div>
+        `;
+    })() : '';
+
+    return `
+        <section class="ride-stat-strip" aria-label="Ride statistics">
+            <div class="ride-stat-pills">
+                <span class="ride-stat-pill"><span>Distance</span><strong>${escapeHTML(formatMetric(event.distanceKm, 'km'))}</strong></span>
+                <span class="ride-stat-pill"><span>Climbing</span><strong>${escapeHTML(formatMetric(event.elevationM, 'm'))}</strong></span>
+                <span class="ride-stat-pill"><span>Difficulty</span><strong>${escapeHTML(difficulty)}</strong></span>
+                <span class="ride-stat-pill"><span>Roll</span><strong>${escapeHTML(rollTime)}</strong></span>
+            </div>
+            ${event.statsQualifier ? `<p class="ride-stats-qualifier">${escapeHTML(event.statsQualifier)}</p>` : ''}
+            ${parcours ? `<p class="ride-parcours" title="${escapeHTML(parcours)}"><strong>Parcours</strong> ${escapeHTML(parcours)}</p>` : ''}
+            ${profileMarkup}
+        </section>
+    `;
+}
+
 function createEventCardHTML(event, eventId, isSaved) {
     const title = event.title || 'Untitled Event';
     const category = event.category || '';
@@ -2116,6 +2176,10 @@ function createEventCardHTML(event, eventId, isSaved) {
     const startTime = event.start_time || '';
     const endTime = event.end_time || '';
     const description = event.description || '';
+    const rideStatStrip = renderRideStatStrip(event);
+    const cardSummary = rideStatStrip && typeof event.card_summary === 'string' && event.card_summary.trim()
+        ? event.card_summary.trim()
+        : description;
     const routeUrl = getSafeExternalUrl(event.route_url);
     const externalUrl = getSafeExternalUrl(event.external_link);
     const rideWithGpsLink = renderRideWithGpsLink(event, eventId);
@@ -2174,12 +2238,13 @@ function createEventCardHTML(event, eventId, isSaved) {
             ${subtitle ? `<p class="event-subtitle">${escapeHTML(subtitle)}</p>` : ''}
             <div class="event-meta">
                 ${locationMeta}
-                ${Number.isFinite(distance) && distance > 0 ? `<span class="event-stat"><strong>${escapeHTML(distance)}</strong> km</span>` : ''}
-                ${Number.isFinite(elevation) && elevation > 0 ? `<span class="event-stat"><strong>${escapeHTML(elevation)}</strong> m elevation</span>` : ''}
+                ${Number.isFinite(distance) && distance > 0 && !(rideStatStrip && distance === Number(event.distanceKm)) ? `<span class="event-stat"><strong>${escapeHTML(distance)}</strong> km</span>` : ''}
+                ${Number.isFinite(elevation) && elevation > 0 && !(rideStatStrip && elevation === Number(event.elevationM)) ? `<span class="event-stat"><strong>${escapeHTML(elevation)}</strong> m elevation</span>` : ''}
                 <span class="event-weather"><i class="fas fa-cloud-sun" aria-hidden="true"></i> Weather: ${weatherText}</span>
             </div>
 
-            ${description ? `<div class="event-desc">${escapeHTML(description)}</div>` : ''}
+            ${rideStatStrip}
+            ${cardSummary ? `<div class="event-desc">${escapeHTML(cardSummary)}</div>` : ''}
             ${renderEventHighlights(event)}
             ${renderEventSchedule(event)}
             ${rideWithGpsLink}
@@ -2201,6 +2266,7 @@ function createEventCardHTML(event, eventId, isSaved) {
                     <span><i class="fas fa-compass" aria-hidden="true"></i> Route &amp; Options</span>
                     <i class="fas fa-chevron-down summary-arrow" aria-hidden="true"></i>
                 </summary>
+                ${description && cardSummary !== description ? `<div class="event-desc event-full-notes"><strong>Full event notes:</strong> ${escapeHTML(description)}</div>` : ''}
                 <div class="secondary-actions-grid">
                     ${primaryLocation ? `<a href="${primaryMapLink}" target="_blank" rel="noopener" class="btn btn-secondary-action" onclick="trackEventAction('open_start_map', '${escapeHTML(eventId)}')"><i class="fas fa-directions" aria-hidden="true"></i> ${hasDistinctFinish ? 'Start Directions' : 'Directions'}</a>` : ''}
                     ${hasDistinctFinish ? `<a href="${finishMapLink}" target="_blank" rel="noopener" class="btn btn-secondary-action" onclick="trackEventAction('open_finish_map', '${escapeHTML(eventId)}')"><i class="fas fa-flag-checkered" aria-hidden="true"></i> Finish Map</a>` : ''}
