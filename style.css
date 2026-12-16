@@ -1075,45 +1075,34 @@ header {
     color: var(--event-accent, var(--primary));
 }
 
-.ride-profile {
+.ride-intensity {
     display: flex;
     align-items: center;
     gap: 10px;
     min-width: 0;
-    min-height: 28px;
-}
-
-.ride-profile__caption {
-    flex: 0 0 auto;
-    max-width: 60%;
-    overflow: hidden;
-    color: var(--text-light);
-    font-size: 0.64rem;
+    color: var(--event-contrast, var(--text-light));
+    font-size: 0.7rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    text-overflow: ellipsis;
-    text-transform: uppercase;
-    white-space: nowrap;
 }
 
-.ride-profile__svg {
-    flex: 1 1 auto;
-    width: 100%;
-    min-width: 0;
-    height: 28px;
-    overflow: visible;
+.ride-intensity__track {
+    flex: 1 1 60px;
+    max-width: 100px;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.3);
 }
 
-.ride-profile__line {
-    fill: none;
-    stroke: var(--event-accent, var(--primary));
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
+.ride-intensity__fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--event-accent, var(--ride-intensity-accent, var(--primary)));
 }
 
 .event-card--pedla {
+    --ride-intensity-accent: #192CE0;
     border-color: rgba(25, 44, 224, 0.4);
     box-shadow: 0 2px 12px rgba(13, 24, 138, 0.14);
     background-image: linear-gradient(rgba(25, 44, 224, 0.04), rgba(25, 44, 224, 0.04));
@@ -3089,7 +3078,7 @@ header {
     .event-card--brand-accent .ride-stat-pill,
     .event-card--brand-accent .ride-stats-qualifier,
     .event-card--brand-accent .ride-parcours,
-    .event-card--brand-accent .ride-profile__caption {
+    .event-card--brand-accent .ride-intensity {
         color: #f4f2eb;
     }
     .event-card--brand-accent .fav-btn.saved { color: #f4f2eb !important; }

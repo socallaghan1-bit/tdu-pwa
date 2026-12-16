@@ -2111,60 +2111,46 @@ function getEventBrandColorStyle(event) {
 
 function renderRideStatStrip(event) {
     if (!event || typeof event !== 'object') return '';
-    const statKeys = ['distanceKm', 'elevationM', 'difficulty', 'rollTime', 'parcours', 'elevationProfile'];
+    const statKeys = ['distanceKm', 'elevationM', 'difficulty', 'rollTime', 'parcours'];
     if (!statKeys.some((key) => event[key] !== undefined && event[key] !== null && event[key] !== '')) return '';
 
-    const formatMetric = (value, unit) => {
+    const formatMetric = (value, unit, allowZero = false) => {
         if (value === undefined || value === null || value === '') return 'TBC';
         const numericValue = Number(value);
-        if (!Number.isFinite(numericValue) || numericValue <= 0) return 'TBC';
+        if (!Number.isFinite(numericValue) || numericValue < 0 || (!allowZero && numericValue === 0)) return 'TBC';
         const formattedValue = Number.isInteger(numericValue) ? String(numericValue) : String(Number(numericValue.toFixed(1)));
         return `${event.statsApproximate === true ? '≈' : ''}${formattedValue} ${unit}`;
     };
     const difficulty = String(event.difficulty || '').trim() || 'TBC';
     const rollTime = String(event.rollTime || '').trim() || 'TBC';
     const parcours = String(event.parcours || '').trim();
-    const profile = Array.isArray(event.elevationProfile)
-        && event.elevationProfile.length === 16
-        && event.elevationProfile.every((height) => typeof height === 'number' && Number.isFinite(height))
-        ? event.elevationProfile
-        : null;
-    const profileMarkup = profile ? (() => {
-        const minHeight = Math.min(...profile);
-        const heightRange = Math.max(...profile) - minHeight || 1;
-        const points = profile.map((height, index) => {
-            const x = (index / (profile.length - 1)) * 144;
-            const y = 29 - ((height - minHeight) / heightRange) * 22;
-            return `${x.toFixed(1)},${y.toFixed(1)}`;
-        }).join(' ');
-        const hasKnownElevation = Number.isFinite(Number(event.elevationM)) && Number(event.elevationM) > 0;
-        const caption = event.elevationProfileType === 'illustrative'
-            ? 'Illustration only — not route data'
-            : hasKnownElevation ? 'Schematic elevation profile' : 'Indicative profile (route TBC)';
-        const accessibleCaption = event.elevationProfileType === 'illustrative'
-            ? 'Illustrative elevation graphic only; not actual route elevation data'
-            : hasKnownElevation ? caption : 'Indicative elevation profile; route details to be confirmed';
-        return `
-            <div class="ride-profile" role="img" aria-label="${escapeHTML(accessibleCaption)}">
-                <span class="ride-profile__caption">${escapeHTML(caption)}</span>
-                <svg class="ride-profile__svg" viewBox="0 0 144 36" preserveAspectRatio="none" aria-hidden="true">
-                    <polyline class="ride-profile__line" points="${points}"></polyline>
-                </svg>
+    let intensityMarkup = '';
+    if (Number.isFinite(event.distanceKm) && event.distanceKm > 0
+        && Number.isFinite(event.elevationM) && event.elevationM >= 0) {
+        const climbPerKm = event.elevationM / event.distanceKm;
+        const [label, width] = climbPerKm < 6 ? ['Flat / Coastal', 25]
+            : climbPerKm < 11 ? ['Rolling', 50]
+                : climbPerKm <= 16 ? ['Punchy', 75]
+                    : ['Steep / Big Hills', 100];
+        intensityMarkup = `
+            <div class="ride-intensity">
+                <span>Climb intensity: <strong>${label}${event.statsApproximate === true ? ' (approx.)' : ''}</strong></span>
+                <span class="ride-intensity__track" aria-hidden="true"><span class="ride-intensity__fill" style="width: ${width}%"></span></span>
             </div>
         `;
-    })() : '';
+    }
 
     return `
         <section class="ride-stat-strip" aria-label="Ride statistics">
             <div class="ride-stat-pills">
                 <span class="ride-stat-pill"><span>Distance</span><strong>${escapeHTML(formatMetric(event.distanceKm, 'km'))}</strong></span>
-                <span class="ride-stat-pill"><span>Climbing</span><strong>${escapeHTML(formatMetric(event.elevationM, 'm'))}</strong></span>
+                <span class="ride-stat-pill"><span>Climbing</span><strong>${escapeHTML(formatMetric(event.elevationM, 'm', true))}</strong></span>
                 <span class="ride-stat-pill"><span>Difficulty</span><strong>${escapeHTML(difficulty)}</strong></span>
                 <span class="ride-stat-pill"><span>Roll</span><strong>${escapeHTML(rollTime)}</strong></span>
             </div>
             ${event.statsQualifier ? `<p class="ride-stats-qualifier">${escapeHTML(event.statsQualifier)}</p>` : ''}
             ${parcours ? `<p class="ride-parcours" title="${escapeHTML(parcours)}"><strong>Parcours</strong> ${escapeHTML(parcours)}</p>` : ''}
-            ${profileMarkup}
+            ${intensityMarkup}
         </section>
     `;
 }
