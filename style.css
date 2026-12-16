@@ -859,17 +859,23 @@ header {
     font-size: 0.82rem;
 }
 
-.marker-pin .brand-map-logo {
+.marker-pin-logo-frame {
     position: absolute;
-    width: 32px;
-    height: 32px;
-    padding: 2px;
-    box-sizing: border-box;
-    border-radius: 6px;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
     background: white;
+    pointer-events: none;
+}
+
+.marker-pin-logo-frame .brand-map-logo {
+    position: absolute;
+    top: 15%;
+    left: 15%;
+    width: 70%;
+    height: 70%;
     object-fit: contain;
     transform: rotate(45deg);
-    pointer-events: none;
 }
 
 .marker-pin--brand {
@@ -877,7 +883,12 @@ header {
     height: 40px;
 }
 
-.map-popup-card > .brand-map-logo {
+.map-popup-header {
+    padding: 8px 24px 0 0;
+    margin-bottom: 10px;
+}
+
+.map-popup-header .brand-map-logo {
     display: block;
     width: 72px;
     height: 48px;
@@ -886,8 +897,17 @@ header {
     border: 1px solid #e5e7eb;
     border-radius: 6px;
     background: white;
-    margin-bottom: 6px;
+    margin-bottom: 10px;
     object-fit: contain;
+}
+
+.event-map-popup .leaflet-popup-content {
+    margin: 14px 16px;
+}
+
+.leaflet-container .event-map-popup .leaflet-popup-close-button {
+    top: 8px;
+    right: 8px;
 }
 
 .marker-pin:hover {

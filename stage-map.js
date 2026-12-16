@@ -43,7 +43,13 @@
         const link = checkpoint.url
             ? `<div class="popup-actions-row"><a href="${escapeHTML(checkpoint.url)}" target="_blank" rel="noopener" class="popup-btn popup-btn-rwgps"><i class="fas fa-route"></i> ${escapeHTML(checkpoint.urlLabel)}</a></div>`
             : '';
-        return `${label}<strong>${escapeHTML(checkpoint.name)}</strong>${times}${description}${link}`;
+        return `<div class="map-popup-card cp-popup-card">
+                    <div class="map-popup-header">
+                        ${renderBrandLogo(checkpoint)}
+                        ${label}<strong>${escapeHTML(checkpoint.name)}</strong>
+                    </div>
+                    ${times}${description}${link}
+                </div>`;
     }
 
     async function drawPath(L, latlngs, token) {
@@ -88,13 +94,23 @@
 
         checkpoints.forEach((checkpoint) => {
             const isHub = checkpoint.type === 'spectator_hub';
-            L.circleMarker([checkpoint.lat, checkpoint.lng], {
-                radius: isHub ? 11 : 8,
-                color: '#ffffff',
-                weight: 2.5,
-                fillColor: CHECKPOINT_COLORS[checkpoint.type] || '#f26522',
-                fillOpacity: 1.0
-            }).bindPopup(buildPopupHTML(checkpoint)).addTo(map);
+            const point = [checkpoint.lat, checkpoint.lng];
+            const color = CHECKPOINT_COLORS[checkpoint.type] || '#f26522';
+            const marker = getBrandLogoPath(checkpoint)
+                ? L.marker(point, {
+                    icon: createMapPinIcon(L, checkpoint, {
+                        bg: color,
+                        icon: isHub ? 'fa-champagne-glasses' : 'fa-location-dot'
+                    }, { pinClass: isHub ? 'pin-hub' : '' })
+                })
+                : L.circleMarker(point, {
+                    radius: isHub ? 11 : 8,
+                    color: '#ffffff',
+                    weight: 2.5,
+                    fillColor: color,
+                    fillOpacity: 1.0
+                });
+            marker.bindPopup(buildPopupHTML(checkpoint), getMapPopupOptions(false)).addTo(map);
         });
 
         if (latlngs.length > 1) {

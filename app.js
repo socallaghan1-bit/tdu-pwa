@@ -1351,6 +1351,7 @@ function getStageMapCheckpoints(event) {
                 description: String(checkpoint.description || ''),
                 address: checkpoint.address ? String(checkpoint.address) : '',
                 type: String(checkpoint.type || ''),
+                brand_logo: getBrandLogoPath(checkpoint),
                 url,
                 urlLabel: url ? String(checkpoint.url_label || 'View route') : '',
                 passTimes: passTimes.map(String),
@@ -2461,6 +2462,7 @@ function getBrandLogoPath(event) {
 
     const name = `${event.title || ''} ${event.name || ''}`;
     const brands = [
+        [/\bport adelaide\s+(?:cycling club|night\s*shift)\b/i, 'icons/portadelaidecyclingclub.png'],
         [/\b(?:black\s*sheep|trackhouse)\b/i, 'icons/blacksheep.jpeg'],
         [/\bmaap\b/i, 'icons/maap.png'],
         [/\b(?:pedla|the road)\b/i, 'icons/pedla.webp'],
@@ -2473,7 +2475,7 @@ function getBrandLogoPath(event) {
     if (brand) return brand[1];
     if (/^\d{4}-(?:men|women)-\d+$/.test(String(event.id || ''))) return 'icons/TDUlogo.png';
 
-    const venue = String(event.location || '');
+    const venue = String(event.location || event.address || '');
     if (/\bwarehouse\s*16\b|\bandrew\s+st(?:reet)?\b/i.test(venue)) return 'icons/blacksheep.jpeg';
     if (/\b63\s+light\s+square\b/i.test(venue)) return 'icons/maap.png';
     if (/\b145\s+franklin\s+st(?:reet)?\b/i.test(venue)) return 'icons/pedla.webp';
@@ -2481,9 +2483,33 @@ function getBrandLogoPath(event) {
     return '';
 }
 
-function renderBrandLogo(event) {
+function renderBrandLogo(event, inPin = false) {
     const path = getBrandLogoPath(event);
-    return path ? `<img class="brand-map-logo" src="${escapeHTML(path)}" alt="" onerror="this.remove()">` : '';
+    if (!path) return '';
+    const image = `<img class="brand-map-logo" src="${escapeHTML(path)}" alt="" onerror="${inPin ? 'this.parentElement.remove()' : 'this.remove()'}">`;
+    return inPin ? `<span class="marker-pin-logo-frame" aria-hidden="true">${image}</span>` : image;
+}
+
+function createMapPinIcon(L, event, meta, { pinClass = '', size = 32, eventId = '' } = {}) {
+    const logo = renderBrandLogo(event, true);
+    if (logo) size = 40;
+    return L.divIcon({
+        className: 'custom-map-marker',
+        html: `<div class="marker-pin ${escapeHTML(pinClass)}${logo ? ' marker-pin--brand' : ''}" style="background-color: ${meta.bg}; width: ${size}px; height: ${size}px;"${eventId ? ` data-event-id="${escapeHTML(eventId)}"` : ''}>
+                   <i class="fas ${meta.icon}" aria-hidden="true"></i>${logo}
+               </div>`,
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size],
+        popupAnchor: [0, -size + 2]
+    });
+}
+
+function getMapPopupOptions(withFacilityControls = true) {
+    return {
+        className: 'event-map-popup',
+        autoPanPaddingTopLeft: [16, withFacilityControls ? 112 : 24],
+        autoPanPaddingBottomRight: [16, 24]
+    };
 }
 
 async function initScheduleMap() {
@@ -2551,9 +2577,11 @@ function buildSchedulePopup(event, meta, eventId) {
     const routeUrl = getSafeExternalUrl(event.route_url);
     return `
         <div class="map-popup-card">
-            ${renderBrandLogo(event)}
-            <div class="popup-tag" style="background:${meta.bg}20; color:${meta.bg};"><i class="fas ${meta.icon}" aria-hidden="true"></i> ${escapeHTML(meta.label)}</div>
-            <h4 class="popup-title">${escapeHTML(event.title || 'Event')}</h4>
+            <div class="map-popup-header">
+                ${renderBrandLogo(event)}
+                <div class="popup-tag" style="background:${meta.bg}20; color:${meta.bg};"><i class="fas ${meta.icon}" aria-hidden="true"></i> ${escapeHTML(meta.label)}</div>
+                <h4 class="popup-title">${escapeHTML(event.title || 'Event')}</h4>
+            </div>
             <div class="popup-meta">
                 ${event.date ? `<span><i class="far fa-calendar"></i> ${escapeHTML(formatEventDateRange(event))}</span>` : ''}
                 ${timeRange ? `<span><i class="far fa-clock"></i> ${escapeHTML(timeRange)}</span>` : ''}
@@ -2590,20 +2618,10 @@ function updateScheduleMapMarkers() {
             const point = [coords.lat, coords.lng];
             bounds.push(point);
             if (isStage) routePoints.push(point);
-            const logo = renderBrandLogo(event);
-            const size = logo ? 40 : 32;
-            const customIcon = window.L.divIcon({
-                className: 'custom-map-marker',
-                html: `<div class="marker-pin${logo ? ' marker-pin--brand' : ''}" style="background-color: ${meta.bg};" data-event-id="${escapeHTML(eventId)}">
-                          <i class="fas ${meta.icon}" aria-hidden="true"></i>${logo}
-                       </div>`,
-                iconSize: [size, size],
-                iconAnchor: [size / 2, size],
-                popupAnchor: [0, -size + 2]
-            });
+            const customIcon = createMapPinIcon(window.L, event, meta, { eventId });
             const marker = window.L.marker(point, { icon: customIcon });
             marker.eventId = eventId;
-            marker.bindPopup(buildSchedulePopup(event, meta, eventId));
+            marker.bindPopup(buildSchedulePopup(event, meta, eventId), getMapPopupOptions());
             marker.on('click', () => highlightEventCard(eventId));
             scheduleMarkersLayer.addLayer(marker);
         }
@@ -2643,15 +2661,7 @@ function updateScheduleMapMarkers() {
             }
 
             const size = pinClass === 'pin-checkpoint' ? 24 : 32;
-            const cpIcon = window.L.divIcon({
-                className: 'custom-map-marker',
-                html: `<div class="marker-pin ${pinClass}" style="background-color: #f26522;">
-                          <i class="fas ${iconClass}"></i>
-                       </div>`,
-                iconSize: [size, size],
-                iconAnchor: [size / 2, size],
-                popupAnchor: [0, -25]
-            });
+            const cpIcon = createMapPinIcon(window.L, cp, { bg: '#f26522', icon: iconClass }, { pinClass, size });
             const cpMarker = window.L.marker(point, { icon: cpIcon });
             const address = cp.address || name;
             const addressText = address ? `<br><span class="popup-cp-address"><i class="fas fa-location-dot"></i> ${escapeHTML(address)}</span>` : '';
@@ -2666,8 +2676,12 @@ function updateScheduleMapMarkers() {
                 : '';
             const popupContent = `
                 <div class="map-popup-card cp-popup-card${isHub ? ' hub-popup-card' : ''}">
-                    ${isHub ? '<div class="popup-tag popup-tag-hub">Spectator Hub</div>' : ''}
-                    <strong>${escapeHTML(name)}</strong>${addressText}${passText}${descText}
+                    <div class="map-popup-header">
+                        ${renderBrandLogo(cp)}
+                        ${isHub ? '<div class="popup-tag popup-tag-hub">Spectator Hub</div>' : ''}
+                        <strong>${escapeHTML(name)}</strong>
+                    </div>
+                    ${addressText}${passText}${descText}
                     ${linkRow}
                     <div class="popup-actions-row">
                         <a href="https://www.google.com/maps/dir/?api=1&destination=${cpCoords.lat},${cpCoords.lng}" target="_blank" rel="noopener" class="popup-btn popup-btn-nav"><i class="fas fa-location-arrow"></i> Navigate</a>
@@ -2675,7 +2689,7 @@ function updateScheduleMapMarkers() {
                     </div>
                 </div>
             `.trim();
-            cpMarker.bindPopup(popupContent);
+            cpMarker.bindPopup(popupContent, getMapPopupOptions());
             cpMarker.on('click', () => highlightEventCard(eventId));
             scheduleMarkersLayer.addLayer(cpMarker);
         });
@@ -2941,14 +2955,17 @@ window.panMapToEvent = async function(eventId) {
     if (scheduleMap) {
         scheduleMap.invalidateSize();
         updateScheduleMapMarkers();
+        scheduleMap.stop();
+        scheduleMap.once('moveend', () => {
+            if (scheduleMarkersLayer) {
+                scheduleMarkersLayer.eachLayer((layer) => {
+                    if (layer.eventId === String(eventId)) {
+                        layer.openPopup();
+                    }
+                });
+            }
+        });
         scheduleMap.flyTo([coords.lat, coords.lng], 14, { duration: 0.8 });
-        if (scheduleMarkersLayer) {
-            scheduleMarkersLayer.eachLayer((layer) => {
-                if (layer.eventId === String(eventId)) {
-                    layer.openPopup();
-                }
-            });
-        }
     }
 };
 
