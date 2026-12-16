@@ -96,6 +96,7 @@
             const isHub = checkpoint.type === 'spectator_hub';
             const point = [checkpoint.lat, checkpoint.lng];
             const color = CHECKPOINT_COLORS[checkpoint.type] || '#f26522';
+            // A compact PACC emblem would be more legible than the full oval at pin size.
             const marker = getBrandLogoPath(checkpoint)
                 ? L.marker(point, {
                     icon: createMapPinIcon(L, checkpoint, {

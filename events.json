@@ -768,6 +768,7 @@
   },
   {
     "id": "2027-oceania-tt",
+    "brand_logo": "icons/provelosuperleague.png",
     "title": "Oceania Road Championships: Individual Time Trial",
     "subtitle": "Flat Out in McLaren Vale",
     "category": "Race Stages",
@@ -829,6 +830,7 @@
   },
   {
     "id": "2027-oceania-rr",
+    "brand_logo": "icons/provelosuperleague.png",
     "title": "Oceania Road Championships: Road Race",
     "subtitle": "Oceania Glory Decided in McLaren Vale",
     "category": "Race Stages",
@@ -926,6 +928,7 @@
   },
   {
     "id": "2027-psl-sakickit-crit",
+    "brand_logo": "icons/provelosuperleague.png",
     "title": "ProVelo Super League SA Kick It: Adelaide City Criterium",
     "category": "Race Stages",
     "type": "Race Stage",

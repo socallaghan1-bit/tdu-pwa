@@ -868,14 +868,20 @@ header {
     pointer-events: none;
 }
 
-.marker-pin-logo-frame .brand-map-logo {
+/* Override Leaflet's width: auto for marker-pane images. */
+.leaflet-container .marker-pin-logo-frame .brand-map-logo {
     position: absolute;
-    top: 15%;
-    left: 15%;
+    top: 50%;
+    left: 50%;
     width: 70%;
     height: 70%;
     object-fit: contain;
-    transform: rotate(45deg);
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.leaflet-container .marker-pin-logo-frame .brand-map-logo--wide {
+    width: 88%;
+    height: 44%;
 }
 
 .marker-pin--brand {

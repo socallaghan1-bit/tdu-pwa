@@ -2461,7 +2461,9 @@ function getBrandLogoPath(event) {
     if (!event) return '';
 
     const name = `${event.title || ''} ${event.name || ''}`;
+    const proVeloPattern = /\b(?:pro\s*velo(?:\s+super\s+league)?|adelaide\s+city\s+criterium)\b/i;
     const brands = [
+        [proVeloPattern, 'icons/provelosuperleague.png'],
         [/\bport adelaide\s+(?:cycling club|night\s*shift)\b/i, 'icons/portadelaidecyclingclub.png'],
         [/\b(?:black\s*sheep|trackhouse)\b/i, 'icons/blacksheep.jpeg'],
         [/\bmaap\b/i, 'icons/maap.png'],
@@ -2476,6 +2478,7 @@ function getBrandLogoPath(event) {
     if (/^\d{4}-(?:men|women)-\d+$/.test(String(event.id || ''))) return 'icons/TDUlogo.png';
 
     const venue = String(event.location || event.address || '');
+    if (proVeloPattern.test(venue)) return 'icons/provelosuperleague.png';
     if (/\bwarehouse\s*16\b|\bandrew\s+st(?:reet)?\b/i.test(venue)) return 'icons/blacksheep.jpeg';
     if (/\b63\s+light\s+square\b/i.test(venue)) return 'icons/maap.png';
     if (/\b145\s+franklin\s+st(?:reet)?\b/i.test(venue)) return 'icons/pedla.webp';
@@ -2486,7 +2489,8 @@ function getBrandLogoPath(event) {
 function renderBrandLogo(event, inPin = false) {
     const path = getBrandLogoPath(event);
     if (!path) return '';
-    const image = `<img class="brand-map-logo" src="${escapeHTML(path)}" alt="" onerror="${inPin ? 'this.parentElement.remove()' : 'this.remove()'}">`;
+    const onLoad = inPin ? ` onload="this.classList.toggle('brand-map-logo--wide', this.naturalWidth > this.naturalHeight * 1.5)"` : '';
+    const image = `<img class="brand-map-logo" src="${escapeHTML(path)}" alt=""${onLoad} onerror="${inPin ? 'this.parentElement.remove()' : 'this.remove()'}">`;
     return inPin ? `<span class="marker-pin-logo-frame" aria-hidden="true">${image}</span>` : image;
 }
 

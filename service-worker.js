@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mytdu-cache-v39'; // Bumped cache version to ensure immediate update
+const CACHE_NAME = 'mytdu-cache-v40'; // Bumped cache version to ensure immediate update
 // CDNJS assets are version-pinned in their URLs, so they live in their own cache that survives app updates.
 const CDN_CACHE_NAME = 'tdu-cdnjs-v1';
 const CDN_CACHE_MAX_ENTRIES = 60;
@@ -28,6 +28,7 @@ const ASSETS = [
     './icons/mood.jpeg',
     './icons/auscycling.jpeg',
     './icons/portadelaidecyclingclub.png',
+    './icons/provelosuperleague.png',
     './animations/success-check.json',
     ...GPX_ROUTES,
     'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'
