@@ -839,6 +839,7 @@ header {
 }
 
 .marker-pin {
+    position: relative;
     width: 32px;
     height: 32px;
     border-radius: 50% 50% 50% 0;
@@ -860,18 +861,31 @@ header {
 
 .marker-pin .brand-map-logo {
     position: absolute;
-    width: 25px;
-    height: 25px;
-    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    padding: 2px;
+    box-sizing: border-box;
+    border-radius: 6px;
     background: white;
     object-fit: contain;
     transform: rotate(45deg);
+    pointer-events: none;
+}
+
+.marker-pin--brand {
+    width: 40px;
+    height: 40px;
 }
 
 .map-popup-card > .brand-map-logo {
     display: block;
-    width: 40px;
-    height: 40px;
+    width: 72px;
+    height: 48px;
+    padding: 4px;
+    box-sizing: border-box;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: white;
     margin-bottom: 6px;
     object-fit: contain;
 }

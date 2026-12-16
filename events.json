@@ -1451,6 +1451,8 @@
   },
   {
     "id": "2027-winspace-mood-infusion-meridian-group-ride",
+    "brand_logo": "icons/mood.jpeg",
+    "coords": "-34.9286,138.6000",
     "title": "Winspace x MOOD x Infusion Network Meridian Group Ride",
     "category": "Bunchies",
     "type": "Participation Ride",
@@ -1477,6 +1479,8 @@
   },
   {
     "id": "2027-womens-social-spin",
+    "brand_logo": "icons/curve.avif",
+    "coords": "-34.93292,138.59624",
     "title": "Womens Social Spin",
     "category": "Bunchies",
     "type": "Participation Ride",
@@ -1498,6 +1502,8 @@
   },
   {
     "id": "2027-sliders-skid-sesh",
+    "brand_logo": "icons/curve.avif",
+    "coords": "-34.93292,138.59624",
     "title": "Sliders Skid Sesh",
     "category": "Social",
     "type": "Social",
@@ -1521,6 +1527,8 @@
   },
   {
     "id": "2027-detour-checkpoint-challenge",
+    "brand_logo": "icons/curve.avif",
+    "coords": "-34.93292,138.59624",
     "title": "The Detour Checkpoint Challenge",
     "category": "Bunchies",
     "type": "Participation Ride",
@@ -1570,6 +1578,8 @@
   },
   {
     "id": "2027-golden-gravtime",
+    "brand_logo": "icons/curve.avif",
+    "coords": "-34.93292,138.59624",
     "title": "Golden Gravtime",
     "category": "Bunchies",
     "type": "Participation Ride",
@@ -1590,6 +1600,8 @@
   },
   {
     "id": "2027-mood-mixed-terrain-ride",
+    "brand_logo": "icons/mood.jpeg",
+    "coords": "-34.93292,138.59624",
     "title": "MOOD Mixed Terrain Ride",
     "category": "Bunchies",
     "type": "Participation Ride",
@@ -1610,6 +1622,9 @@
   },
   {
     "id": "hub-the-detour-2027",
+    "brand_logo": "icons/curve.avif",
+    "coords": "-34.93292,138.59624",
+    "start_time": "",
     "title": "The Detour Clubhouse",
     "name": "The Detour Clubhouse",
     "category": "Festival",
@@ -1632,6 +1647,8 @@
   },
   {
     "id": "2027-trackhouse-daily-ride-beach",
+    "brand_logo": "icons/blacksheep.jpeg",
+    "coords": "-34.92846,138.59461",
     "title": "Trackhouse Daily Ride: Beach",
     "category": "Bunchies",
     "type": "Participation Ride",
@@ -1679,6 +1696,8 @@
   },
   {
     "id": "2027-trackhouse-daily-ride-barossa",
+    "brand_logo": "icons/blacksheep.jpeg",
+    "coords": "-34.92846,138.59461",
     "title": "Trackhouse Daily Ride: Barossa",
     "category": "Bunchies",
     "type": "Participation Ride",
@@ -1727,6 +1746,8 @@
   },
   {
     "id": "2027-trackhouse-daily-ride-gorge",
+    "brand_logo": "icons/blacksheep.jpeg",
+    "coords": "-34.92846,138.59461",
     "title": "Trackhouse Daily Ride: Gorge",
     "category": "Bunchies",
     "type": "Participation Ride",
@@ -1774,6 +1795,8 @@
   },
   {
     "id": "2027-trackhouse-daily-ride-norton",
+    "brand_logo": "icons/blacksheep.jpeg",
+    "coords": "-34.92846,138.59461",
     "title": "Trackhouse Daily Ride: Norton",
     "category": "Bunchies",
     "type": "Participation Ride",
@@ -1821,6 +1844,8 @@
   },
   {
     "id": "2027-trackhouse-daily-ride-willunga",
+    "brand_logo": "icons/blacksheep.jpeg",
+    "coords": "-34.92846,138.59461",
     "title": "Trackhouse Daily Ride: Willunga",
     "category": "Bunchies",
     "type": "Participation Ride",
@@ -1868,6 +1893,8 @@
   },
   {
     "id": "2027-trackhouse-daily-ride-stirling",
+    "brand_logo": "icons/blacksheep.jpeg",
+    "coords": "-34.92846,138.59461",
     "title": "Trackhouse Daily Ride: Stirling",
     "category": "Bunchies",
     "type": "Participation Ride",
@@ -1915,12 +1942,14 @@
   },
   {
     "id": "2027-trackhouse-port-adelaide-nightshift",
+    "brand_logo": "icons/blacksheep.jpeg",
+    "coords": "-34.83428,138.51235",
     "title": "Port Adelaide NightShift",
     "category": "Social",
     "type": "Criterium",
     "date": "2027-01-20",
     "start_time": "15:30",
-    "location": "Port Adelaide, SA",
+    "location": "Port Adelaide, SA (approximate; waterfront circuit TBC)",
     "brand_colors": {
       "background": "#141416",
       "accent": "#E83E14",
@@ -1928,7 +1957,7 @@
       "contrast": "#FFFFFF",
       "contrast_secondary": "#FF451A"
     },
-    "description": "Criterium racing by the water from 3:30pm (Juniors through Men's A; provisional schedule, EntryBoss entries open in Jan).",
+    "description": "Criterium racing by the water from 3:30pm (Juniors through Men's A; provisional schedule, EntryBoss entries open in Jan). Map pin is approximate (Port Adelaide centre); confirm the waterfront circuit before travelling.",
     "tags": [
       "criterium",
       "race",
@@ -1937,6 +1966,8 @@
   },
   {
     "id": "2027-trackhouse-classic",
+    "brand_logo": "icons/blacksheep.jpeg",
+    "coords": "-34.92846,138.59461",
     "title": "The Trackhouse Classic",
     "category": "Bunchies",
     "type": "Participation Ride",
@@ -1965,6 +1996,8 @@
   },
   {
     "id": "2027-trackhouse-roller-frenzy",
+    "brand_logo": "icons/blacksheep.jpeg",
+    "coords": "-34.92846,138.59461",
     "title": "Roller Frenzy",
     "category": "Social",
     "type": "Social",

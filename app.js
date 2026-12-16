@@ -2453,8 +2453,32 @@ function getEventCategoryColor(event) {
 
 function getBrandLogoPath(event) {
     const path = event && event.brand_logo;
-    return typeof path === 'string' && /^(?:\.\/)?assets\/brands\/[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9_-]+)*\.(?:png|jpe?g|webp|svg)$/i.test(path)
-        ? path : '';
+    if (path) {
+        return typeof path === 'string' && /^(?:\.\/)?(?:assets\/brands|icons)\/[a-z0-9][a-z0-9_-]*(?:\.[a-z0-9_-]+)*\.(?:png|jpe?g|webp|avif|svg)$/i.test(path)
+            ? path : '';
+    }
+    if (!event) return '';
+
+    const name = `${event.title || ''} ${event.name || ''}`;
+    const brands = [
+        [/\b(?:black\s*sheep|trackhouse)\b/i, 'icons/blacksheep.jpeg'],
+        [/\bmaap\b/i, 'icons/maap.png'],
+        [/\b(?:pedla|the road)\b/i, 'icons/pedla.webp'],
+        [/\b(?:mood|winspace)\b/i, 'icons/mood.jpeg'],
+        [/\bauscycling\b/i, 'icons/auscycling.jpeg'],
+        [/\b(?:curve|the detour)\b/i, 'icons/curve.avif'],
+        [/\btour down under\b/i, 'icons/TDUlogo.png']
+    ];
+    const brand = brands.find(([pattern]) => pattern.test(name));
+    if (brand) return brand[1];
+    if (/^\d{4}-(?:men|women)-\d+$/.test(String(event.id || ''))) return 'icons/TDUlogo.png';
+
+    const venue = String(event.location || '');
+    if (/\bwarehouse\s*16\b|\bandrew\s+st(?:reet)?\b/i.test(venue)) return 'icons/blacksheep.jpeg';
+    if (/\b63\s+light\s+square\b/i.test(venue)) return 'icons/maap.png';
+    if (/\b145\s+franklin\s+st(?:reet)?\b/i.test(venue)) return 'icons/pedla.webp';
+    if (/\bthe detour\b|\b108\s+sturt\s+st(?:reet)?\b/i.test(venue)) return 'icons/curve.avif';
+    return '';
 }
 
 function renderBrandLogo(event) {
@@ -2566,14 +2590,16 @@ function updateScheduleMapMarkers() {
             const point = [coords.lat, coords.lng];
             bounds.push(point);
             if (isStage) routePoints.push(point);
+            const logo = renderBrandLogo(event);
+            const size = logo ? 40 : 32;
             const customIcon = window.L.divIcon({
                 className: 'custom-map-marker',
-                html: `<div class="marker-pin" style="background-color: ${meta.bg};" data-event-id="${escapeHTML(eventId)}">
-                          <i class="fas ${meta.icon}"></i>${renderBrandLogo(event)}
+                html: `<div class="marker-pin${logo ? ' marker-pin--brand' : ''}" style="background-color: ${meta.bg};" data-event-id="${escapeHTML(eventId)}">
+                          <i class="fas ${meta.icon}" aria-hidden="true"></i>${logo}
                        </div>`,
-                iconSize: [32, 32],
-                iconAnchor: [16, 32],
-                popupAnchor: [0, -30]
+                iconSize: [size, size],
+                iconAnchor: [size / 2, size],
+                popupAnchor: [0, -size + 2]
             });
             const marker = window.L.marker(point, { icon: customIcon });
             marker.eventId = eventId;
