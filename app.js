@@ -408,7 +408,7 @@ function formatOptionLabel(optionId) {
 
 const PARTICIPATION_TAGS = ['participation', 'family-ride', 'kids', 'kids-ride', 'community-ride'];
 // Spectator-racing tags that must never attach to rides the public takes part in.
-const SPECTATOR_RACE_TAGS = ['race', 'pro-racing', 'sprint', 'watch-race', 'time-trial', 'road-race'];
+const SPECTATOR_RACE_TAGS = ['race', 'pro-racing', 'sprint', 'watch-race', 'time-trial', 'road-race', 'criterium', 'crit'];
 
 function getRawEventTags(event) {
     return Array.isArray(event.tags)
@@ -420,7 +420,7 @@ function isParticipationEvent(event) {
     const type = `${event.category || ''} ${getEventType(event)}`.toLowerCase();
     const tags = getRawEventTags(event);
     // Keep an explicitly tagged criterium race eligible for spectator recommendations.
-    if (type.includes('criterium') && tags.includes('race')) return false;
+    if (/\b(?:criterium|crit)\b/.test(type) && tags.includes('race')) return false;
 
     return type.includes('community ride')
         || type.includes('participation')
@@ -428,54 +428,109 @@ function isParticipationEvent(event) {
         || tags.some((tag) => PARTICIPATION_TAGS.includes(tag));
 }
 
+/** @returns {'ride' | 'race' | 'social' | 'other'} */
+function getEventActivityType(event) {
+    const type = String(event.type || '').trim().toLowerCase();
+    const category = String(event.category || '').trim().toLowerCase();
+    const tags = getRawEventTags(event);
+    const rideType = /\b(?:rides?|bunchies|social spin)\b/;
+    const raceType = /\b(?:races?|racing|stages?|criteriums?|crits?|time trials?)\b/;
+    const socialType = /\b(?:social|festivals?|clubhouses?|hubs?|talks?|q\s*&\s*a|panels?|speakers?|pop[ -]?ups?|parties|party|concerts?|screenings?)\b/;
+    const hasRideTag = tags.some((tag) => ['ride', 'bunchies', 'group-ride', 'test-ride', 'family-ride', 'kids-ride'].includes(tag));
+
+    // Activity types take precedence over venue topics, biography text and broad categories.
+    if (rideType.test(type)) return 'ride';
+    if (socialType.test(type)) return 'social';
+    if (type === 'family event') return hasRideTag ? 'ride' : 'social';
+    if (isParticipationEvent(event)) return rideType.test(category) || hasRideTag ? 'ride' : 'other';
+    if (raceType.test(type)) return 'race';
+    if (type) return 'other';
+    if (socialType.test(category)) return 'social';
+    if (rideType.test(category) || hasRideTag) return 'ride';
+    if (raceType.test(category) || tags.some((tag) => ['race', 'pro-racing', 'watch-race', 'criterium', 'crit', 'time-trial', 'road-race'].includes(tag))) return 'race';
+    if (tags.some((tag) => ['social', 'coffee', 'beer', 'family', 'food', 'drink', 'drinks', 'food-drink', 'hub', 'festival', 'atmosphere'].includes(tag))) return 'social';
+    return 'other';
+}
+
+function isCityCentreEvent(event) {
+    const venue = `${event.location || ''} ${event.finish_location || ''}`.toLowerCase();
+    return getRawEventTags(event).includes('adelaide-cbd')
+        || /\b(?:adelaide cbd|city of adelaide|victoria square|tarntanyangga|light square|franklin st(?:reet)?|sturt st(?:reet)?|andrew st(?:reet)?)\b/.test(venue);
+}
+
 function getEventTags(event) {
     const tags = new Set(getRawEventTags(event));
-    const isParticipation = isParticipationEvent(event);
-    const text = `${event.category || ''} ${getEventType(event)} ${event.title || ''} ${event.description || ''} ${event.location || ''} ${event.finish_location || ''}`.toLowerCase();
-
-    // Kids/community rides often mention the stage circuit they use; that doesn't make them a race to watch.
-    if (text.includes('stage') && !isParticipation) tags.add('race');
-    if (text.includes('hill') || text.includes('mount lofty') || text.includes('corkscrew') || text.includes('climb')) {
+    const activity = getEventActivityType(event);
+    const terrain = `${event.difficulty || ''} ${event.parcours || ''}`.toLowerCase();
+    const venue = `${event.location || ''} ${event.finish_location || ''}`.toLowerCase();
+    if (tags.has('adelaide-hills') || tags.has('hills') || /\b(?:hills?|hilly|climb(?:ing)?|mount lofty|corkscrew|punchy|steep)\b/.test(terrain)) {
         tags.add('hills');
         tags.add('climbing');
     }
-    if (text.includes('gravel')) tags.add('gravel');
-    if (text.includes('beer') || text.includes('bar') || text.includes('atmosphere')) tags.add('beer');
-    if (text.includes('family')) tags.add('family');
-    if (text.includes('social')) tags.add('social');
-    if (text.includes('victor harbor') || text.includes('glenelg') || text.includes('henley beach') || text.includes('beach') || text.includes('coast')) {
-        tags.add('coastal');
-    }
-    if (text.includes('norwood') || text.includes('campbelltown') || text.includes('city')) {
-        tags.add('city');
-    }
+    if (/\bgravel\b/.test(terrain)) tags.add('gravel');
+    if (/\bflat\b/.test(terrain)) tags.add('flat');
+    if (tags.has('drinks') || tags.has('food-drink')) tags.add('drink');
+    if (tags.has('food-drink')) tags.add('food');
+    if (tags.has('family-friendly') || tags.has('family-ride')) tags.add('family');
+    if (activity === 'social') tags.add('social');
+    if (/\bfestival\b/i.test(`${event.type || ''} ${event.category || ''}`)) tags.add('festival');
+    if (/\b(?:victor harbor|glenelg|henley|grange|beach|coast(?:al)?)\b/.test(venue)) tags.add('coastal');
+    if (isCityCentreEvent(event) || /\b(?:norwood|campbelltown)\b/.test(venue)) tags.add('city');
     if (event.featured) tags.add('featured');
-    if (isParticipation) SPECTATOR_RACE_TAGS.forEach((tag) => tags.delete(tag));
+    if (activity === 'race') {
+        tags.add('race');
+        tags.add('spectator');
+    } else {
+        SPECTATOR_RACE_TAGS.forEach((tag) => tags.delete(tag));
+    }
     return Array.from(tags);
 }
 
 function isRideEvent(event) {
-    // Pro races (e.g. a road race with a gravel sector) are for watching, not riding.
-    if (isWatchEvent(event)) return false;
-    const type = `${event.category || ''} ${getEventType(event)}`.toLowerCase();
-    const tags = getEventTags(event);
-    return type.includes('ride') || type.includes('bunchies') || tags.some((tag) => ['ride', 'bunchies', 'gravel', 'participatory'].includes(tag));
+    return getEventActivityType(event) === 'ride';
 }
 
 function isWatchEvent(event) {
-    if (isParticipationEvent(event)) return false;
-    const type = `${event.category || ''} ${getEventType(event)}`.toLowerCase();
-    return type.includes('stage') || getEventTags(event).includes('race');
+    return getEventActivityType(event) === 'race';
+}
+
+function isExplicitSocialRide(event) {
+    const tags = getRawEventTags(event);
+    return tags.some((tag) => ['social', 'atmosphere', 'family-ride', 'kids-ride', 'no-drop'].includes(tag))
+        || /\bsocial (?:ride|spin)\b|\bno[ -]drop\b/i.test(`${event.title || ''} ${event.difficulty || ''}`);
 }
 
 function isSocialEvent(event) {
-    const type = `${event.category || ''} ${getEventType(event)}`.toLowerCase();
+    if (isRideEvent(event)) return isExplicitSocialRide(event);
     const tags = getEventTags(event);
-    return type.includes('social')
-        || type.includes('pop-up')
-        || type.includes('popup')
-        || type.includes('family')
-        || tags.some((tag) => ['social', 'coffee', 'beer', 'family', 'food', 'drink'].includes(tag));
+    return getEventActivityType(event) === 'social'
+        || tags.some((tag) => ['social', 'coffee', 'beer', 'family', 'food', 'drink', 'spectator', 'atmosphere'].includes(tag));
+}
+
+function getRideRecommendationProfile(event) {
+    const tags = getEventTags(event);
+    const metric = (primary, fallback) => {
+        const value = event[primary] ?? event[fallback];
+        if (value === undefined || value === null || value === '') return null;
+        const number = Number(value);
+        return Number.isFinite(number) && number >= 0 ? number : null;
+    };
+    const distance = metric('distanceKm', 'distance_km');
+    const elevation = metric('elevationM', 'elevation_m');
+    const density = distance > 0 && elevation !== null ? elevation / distance : null;
+    const terrain = `${event.difficulty || ''} ${event.parcours || ''}`.toLowerCase();
+    const hills = tags.includes('hills') || tags.includes('climbing') || (density !== null && density >= 11);
+    const flat = !hills && (density !== null ? density < 6 : tags.includes('flat'));
+    const fast = tags.includes('fast') || /\b(?:fast|tempo|race pace)\b/.test(terrain);
+    const strenuous = getRawEventTags(event).includes('climbing')
+        || /\b(?:challenging|climbing|punchy|steep|big day|intermediate|tempo)\b/.test(terrain);
+    const easyTerrain = density !== null
+        ? density < 11
+        : !hills && (tags.includes('flat') || tags.includes('easy') || tags.includes('family-ride') || /\b(?:easy|flat|gentle)\b/.test(terrain));
+    const sociable = isExplicitSocialRide(event) || tags.some((tag) => ['coffee', 'family', 'easy'].includes(tag));
+    const easySocial = sociable && easyTerrain && !fast && !strenuous
+        && (distance === null || distance <= 60) && (elevation === null || elevation <= 500);
+    return { hills, easySocial, fastFlat: !hills && (flat || fast) };
 }
 
 function getSavedEvents() {
@@ -1890,7 +1945,7 @@ function renderRecommendationFlow() {
         <div class="recommendation-list">
             ${result.matches.map(({ event, reason }, index) => {
                 const rating = getEventRatingVibes(event);
-                const meta = [event.category || getEventType(event), formatDate(event.date), rating ? `TDU rating: ${rating}` : ''].filter(Boolean).join(' • ');
+                const meta = [getEventType(event) || event.category, formatDate(event.date), rating ? `TDU rating: ${rating}` : ''].filter(Boolean).join(' • ');
                 const eventId = String(event.id || index + 1);
                 return `
                     <article class="recommendation-card">
@@ -1917,10 +1972,11 @@ function matchRecommendationOption(event, intent, optionId) {
 
     if (intent === 'ride') {
         if (!isRideEvent(event)) return false;
-        if (optionId === 'hills') return tags.includes('hills') || tags.includes('climbing');
+        const profile = getRideRecommendationProfile(event);
+        if (optionId === 'hills') return profile.hills;
         if (optionId === 'gravel') return tags.includes('gravel');
-        if (optionId === 'easy-social') return tags.includes('social') || tags.includes('coffee') || tags.includes('family') || tags.includes('easy');
-        if (optionId === 'fast-flat') return tags.includes('fast') || tags.includes('flat') || tags.includes('road');
+        if (optionId === 'easy-social') return profile.easySocial;
+        if (optionId === 'fast-flat') return profile.fastFlat;
         return false;
     }
 
@@ -1933,9 +1989,9 @@ function matchRecommendationOption(event, intent, optionId) {
         return false;
     }
 
-    if (!isSocialEvent(event)) return false;
+    if (intent !== 'social' || !isSocialEvent(event)) return false;
     if (optionId === 'coffee') return tags.includes('coffee');
-    if (optionId === 'beer-atmosphere') return tags.includes('beer') || tags.includes('food') || tags.includes('drink');
+    if (optionId === 'beer-atmosphere') return tags.some((tag) => ['beer', 'food', 'drink', 'party', 'music', 'festival', 'hub', 'live-stream', 'atmosphere', 'spectator'].includes(tag));
     if (optionId === 'family-friendly') return tags.includes('family');
     if (optionId === 'featured') return tags.includes('featured');
     return false;
@@ -1946,7 +2002,7 @@ function getRecommendationSummary(intent, optionId, count) {
         return `${count} ride option${count > 1 ? 's' : ''} matched for ${formatOptionLabel(optionId)}.`;
     }
     if (intent === 'watch') {
-        return `${count} race stage${count > 1 ? 's' : ''} matched for ${formatOptionLabel(optionId)}.`;
+        return `${count} race option${count > 1 ? 's' : ''} matched for ${formatOptionLabel(optionId)}.`;
     }
     return `${count} social option${count > 1 ? 's' : ''} matched for ${formatOptionLabel(optionId)}.`;
 }
@@ -1956,24 +2012,24 @@ function getRecommendationEmptyMessage(intent) {
         return 'No ride matches yet. Group rides, gravel options, and social spins will appear here as they are added.';
     }
     if (intent === 'social') {
-        return 'No social matches yet. Coffee rides, pop-ups, and family events will appear here as they are added.';
+        return 'No social matches yet. Clubhouses, coffee stops, festivals, and family events will appear here as they are added.';
     }
-    return 'No matching race stages were found for that choice just now.';
+    return 'No matching races were found for that choice just now.';
 }
 
 function buildRecommendationReason(event, intent, optionId) {
     const rating = getEventRatingVibes(event);
-    const area = getEventArea(event.finish_location || event.location);
+    const area = String(event.finish_location || event.location || '').trim();
 
     if (intent === 'watch') {
         if (optionId === 'climbing') {
-            return `Watch the race in ${area || 'the Adelaide Hills'} for a climbing-heavy stage${rating ? ` with ${rating}.` : '.'}`;
+            return `Watch the race in ${area || 'the Adelaide Hills'} for a climbing-focused race option${rating ? ` with ${rating}.` : '.'}`;
         }
         if (optionId === 'coastal') {
-            return `Watch the race in ${area || 'a coastal setting'} for a seaside stage day${rating ? ` with ${rating}.` : '.'}`;
+            return `Watch the race in ${area || 'a coastal setting'} for a seaside race day${rating ? ` with ${rating}.` : '.'}`;
         }
         if (optionId === 'city') {
-            return `Watch the race in ${area || 'a city setting'} for an accessible city-based stage option${rating ? ` with ${rating}.` : '.'}`;
+            return `Watch the race in ${area || 'a city setting'} for a city-based race option${rating ? ` with ${rating}.` : '.'}`;
         }
         return `Watch the race in ${area || 'South Australia'} on ${formatDate(event.date)}${rating ? ` with ${rating}.` : '.'}`;
     }
@@ -1986,6 +2042,10 @@ function buildRecommendationReason(event, intent, optionId) {
 }
 
 function getRecommendationResult(intent, optionId) {
+    const options = Object.prototype.hasOwnProperty.call(RECOMMENDATION_OPTIONS, intent) ? RECOMMENDATION_OPTIONS[intent] : null;
+    if (!options || !options.some((option) => option.id === optionId)) {
+        throw new RangeError(`Unknown recommendation choice: ${intent}/${optionId}`);
+    }
     const eligibleEvents = allEvents
         .filter((event) => getEventStatus(event) !== 'cancelled')
         .filter((event) => {
@@ -1994,9 +2054,24 @@ function getRecommendationResult(intent, optionId) {
             return isSocialEvent(event);
         });
 
-    const matches = eligibleEvents
-        .filter((event) => matchRecommendationOption(event, intent, optionId))
+    let candidates = eligibleEvents.filter((event) => matchRecommendationOption(event, intent, optionId));
+    if (intent === 'social') {
+        const nonRides = candidates.filter((event) => !isRideEvent(event));
+        if (nonRides.length) candidates = nonRides;
+    }
+    const priority = (event) => {
+        if (intent === 'watch' && optionId === 'city') return Number(isCityCentreEvent(event));
+        if (intent === 'social' && optionId === 'beer-atmosphere') {
+            const tags = getEventTags(event);
+            if (!isRideEvent(event) && tags.some((tag) => ['hub', 'festival', 'party', 'music', 'live-stream', 'atmosphere'].includes(tag))) return 2;
+            if (isWatchEvent(event)) return 1;
+        }
+        return 0;
+    };
+    const matches = candidates
         .sort((a, b) => {
+            const preference = priority(b) - priority(a);
+            if (preference) return preference;
             if (a.featured !== b.featured) return a.featured ? -1 : 1;
             return String(a.date || '').localeCompare(String(b.date || ''));
         })

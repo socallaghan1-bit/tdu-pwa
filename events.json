@@ -377,7 +377,8 @@
     "tdu_rating": "Plouffe",
     "tags": [
       "race",
-      "coastal"
+      "coastal",
+      "hills"
     ],
     "route_url": "https://tourdownunder.com.au/file-download/?key=24dd0334-9332-487e-98a8-ff4314476732",
     "gpx_url": "./routes/stage-4.gpx",
@@ -772,7 +773,7 @@
     "title": "Oceania Road Championships: Individual Time Trial",
     "subtitle": "Flat Out in McLaren Vale",
     "category": "Race Stages",
-    "type": "Race Stage",
+    "type": "Time Trial",
     "date": "2027-01-15",
     "start_time": "07:31",
     "end_time": "12:47",
@@ -817,6 +818,7 @@
       "race",
       "pro-racing",
       "time-trial",
+      "hills",
       "spectator",
       "mclaren-vale"
     ],
@@ -834,7 +836,7 @@
     "title": "Oceania Road Championships: Road Race",
     "subtitle": "Oceania Glory Decided in McLaren Vale",
     "category": "Race Stages",
-    "type": "Race Stage",
+    "type": "Road Race",
     "date": "2027-01-16",
     "start_time": "07:26",
     "end_time": "18:56",
@@ -912,6 +914,7 @@
       "race",
       "pro-racing",
       "road-race",
+      "hills",
       "gravel",
       "spectator",
       "family-friendly",
@@ -931,7 +934,7 @@
     "brand_logo": "icons/provelosuperleague.png",
     "title": "ProVelo Super League SA Kick It: Adelaide City Criterium",
     "category": "Race Stages",
-    "type": "Race Stage",
+    "type": "Criterium",
     "date": "2027-01-17",
     "start_time": "10:00",
     "location": "Adelaide CBD (Circuit TBA)",
@@ -1024,7 +1027,7 @@
     "id": "2027-health-partners-family-ride",
     "title": "Health Partners Family Ride",
     "category": "Bunchies",
-    "type": "Family Event",
+    "type": "Participation Ride",
     "date": "2027-01-24",
     "start_time": "09:40",
     "location": "Cnr Margaret Street & The Parade, Norwood",
@@ -1066,7 +1069,7 @@
       "coffee",
       "drinks",
       "live-stream",
-      "group-rides",
+      "hub",
       "city"
     ]
   },
@@ -1094,7 +1097,7 @@
     ],
     "distanceKm": 47.1,
     "elevationM": 665,
-    "difficulty": "Rolling",
+    "difficulty": "Punchy",
     "rollTime": "07:30",
     "parcours": "Rolling hills at intermediate pace.",
     "card_summary": "Opening ride led by Mood; 2gether coffee.",
@@ -1404,7 +1407,7 @@
     ],
     "distanceKm": 41.7,
     "elevationM": 96,
-    "difficulty": "Rolling",
+    "difficulty": "Flat",
     "rollTime": "07:30",
     "parcours": "Flat and fast coastal loop.",
     "card_summary": "Closing ride supported by Mood.",
@@ -1474,7 +1477,10 @@
     "tags": [
       "bunchies",
       "participation",
-      "coffee"
+      "coffee",
+      "social",
+      "no-drop",
+      "coastal"
     ],
     "distanceKm": 30,
     "elevationM": null,
@@ -1503,7 +1509,8 @@
       "bunchies",
       "participation",
       "coffee",
-      "womens"
+      "womens",
+      "social"
     ]
   },
   {
@@ -1647,7 +1654,7 @@
     "tags": [
       "hub",
       "coffee",
-      "gravel",
+      "social",
       "adelaide-cbd"
     ]
   },
@@ -1672,11 +1679,13 @@
     "description": "Coastal day out of Warehouse 16 (meet 7:30am, roll 8am); page lists 80km / 240m climbing with pace tiers from 24-26 to 32 km/h. Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",
     "tags": [
       "bunchies",
-      "participation"
+      "participation",
+      "coastal",
+      "flat"
     ],
     "distanceKm": 80,
     "elevationM": 240,
-    "difficulty": "Rolling",
+    "difficulty": "Flat",
     "rollTime": "08:00",
     "parcours": "Coastal route from Warehouse 16.",
     "card_summary": "Daily clubhouse: 07:00 Bobby's Coffee, 10:00 TDU Live @ The Trackhouse, 12:00 Coopers Beer, and 17:00 The Domestiques Podcast.",

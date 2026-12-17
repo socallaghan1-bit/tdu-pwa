@@ -11,16 +11,10 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "icons/tdu-badge.png",
-      "sizes": "192x192",
+      "src": "/icons/TDUlogo.png",
+      "sizes": "225x225",
       "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "icons/tdu-badge.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
