@@ -2,6 +2,7 @@ let allEvents = [];
 let currentDayFilter = 'All';
 let currentLumaFilter = 'All';
 let currentSearchQuery = '';
+let currentHubFilter = '';
 let deferredPrompt = null;
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 const ADELAIDE_COORDS = { latitude: -34.9285, longitude: 138.6007 };
@@ -1210,6 +1211,10 @@ function matchesCategoryFilter(event, filter) {
 function getFilteredScheduleEvents() {
     let displayEvents = allEvents.slice();
 
+    if (currentHubFilter === 'tour-village') {
+        displayEvents = displayEvents.filter(isTourVillageEvent);
+    }
+
     if (currentSearchQuery) {
         displayEvents = displayEvents.filter((event) => matchesSearchQuery(event, currentSearchQuery));
     }
@@ -1228,12 +1233,17 @@ function getFilteredScheduleEvents() {
 function renderSchedule() {
     const container = document.getElementById('events-container');
     if (!container) return;
-    container.innerHTML = '';
+    container.innerHTML = currentHubFilter === 'tour-village'
+        ? `<div class="schedule-hub-filter" role="status">
+               <strong>Events at the Village · Victoria Square / Tarntanyangga</strong>
+               <button type="button" class="btn btn-outline-primary" onclick="clearTourVillageFilter()">Show all venues</button>
+           </div>`
+        : '';
 
     const displayEvents = getFilteredScheduleEvents();
 
     if (displayEvents.length === 0) {
-        container.innerHTML = "<p style='text-align:center; padding:30px; color:#666;'>No events found for this selection.</p>";
+        container.innerHTML += "<p style='text-align:center; padding:30px; color:#666;'>No events found for this selection.</p>";
         return;
     }
 
@@ -2097,6 +2107,7 @@ function resetScheduleFilters() {
 
     currentDayFilter = 'All';
     currentLumaFilter = 'All';
+    currentHubFilter = '';
 
     document.querySelectorAll('#luma-category-filters .luma-pill').forEach((button) => {
         button.classList.toggle('active', button.textContent.includes('All'));
@@ -2119,6 +2130,23 @@ window.openEventInSchedule = function(eventId, source = 'schedule') {
     window.requestAnimationFrame(() => {
         highlightEventCard(eventId);
     });
+};
+
+window.showTourVillageEvents = function() {
+    resetScheduleFilters();
+    currentHubFilter = 'tour-village';
+    if (isMobileScheduleMapActive) toggleMobileScheduleView();
+    showView('schedule');
+    window.requestAnimationFrame(() => {
+        const container = document.getElementById('events-container');
+        if (container) container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+};
+
+window.clearTourVillageFilter = function() {
+    currentHubFilter = '';
+    renderSchedule();
+    updateScheduleMapMarkers();
 };
 
 /* ==========================================================================
@@ -2533,8 +2561,10 @@ function getEventCategoryColor(event) {
 
 function isTourVillageEvent(event) {
     if (!event) return false;
-    const venue = `${event.title || ''} ${event.name || ''} ${event.location || ''} ${event.address || ''}`;
-    return /\b(?:tour|tdu)\s+village\b|\bvictoria\s+square\b|\btarntanyangga\b/i.test(venue);
+    const villagePattern = /\b(?:tour|tdu)\s+village\b|\bvictoria\s+square\b|\btarntanyangga\b/i;
+    const venue = `${event.location || ''} ${event.address || ''}`.trim();
+    if (venue) return villagePattern.test(venue);
+    return event.hub_id === 'tour-village' || villagePattern.test(event.name || event.title || '');
 }
 
 function renderTourVillageBadge(event) {
@@ -2583,9 +2613,17 @@ function getBrandLogoPath(event) {
 function renderBrandLogo(event, inPin = false) {
     const path = getBrandLogoPath(event);
     if (!path) return '';
+    // The supplied Winspace mark is white on transparent, so it needs a dark surface.
+    const isLightMark = /\/winspace\.avif$/i.test(path);
     const onLoad = inPin ? ` onload="this.classList.toggle('brand-map-logo--wide', this.naturalWidth > this.naturalHeight * 1.5)"` : '';
-    const image = `<img class="brand-map-logo" src="${escapeHTML(path)}" alt=""${onLoad} onerror="${inPin ? 'this.parentElement.remove()' : 'this.remove()'}">`;
-    return inPin ? `<span class="marker-pin-logo-frame" aria-hidden="true">${image}</span>` : image;
+    const image = `<img class="brand-map-logo${isLightMark ? ' brand-map-logo--light' : ''}" src="${escapeHTML(path)}" alt=""${onLoad} onerror="${inPin ? 'this.parentElement.remove()' : 'this.remove()'}">`;
+    return inPin ? `<span class="marker-pin-logo-frame${isLightMark ? ' marker-pin-logo-frame--dark' : ''}" aria-hidden="true">${image}</span>` : image;
+}
+
+function renderMapPopupLogo(event) {
+    return renderBrandLogo(event) || (isTourVillageEvent(event)
+        ? renderBrandLogo({ brand_logo: 'icons/TDUlogo.png' })
+        : '');
 }
 
 function createMapPinIcon(L, event, meta, { pinClass = '', size = 32, eventId = '' } = {}) {
@@ -2678,7 +2716,7 @@ function buildSchedulePopup(event, meta, eventId) {
     return `
         <div class="map-popup-card">
             <div class="map-popup-header">
-                ${renderBrandLogo(event)}
+                ${renderMapPopupLogo(event)}
                 ${renderTourVillageBadge(event)}
                 <div class="popup-tag" style="background:${meta.bg}20; color:${meta.bg};"><i class="fas ${meta.icon}" aria-hidden="true"></i> ${escapeHTML(meta.label)}</div>
                 <h4 class="popup-title">${escapeHTML(event.title || 'Event')}</h4>
@@ -2691,11 +2729,30 @@ function buildSchedulePopup(event, meta, eventId) {
             </div>
             ${isRideWithGpsUrl(routeUrl) ? `<a href="${escapeHTML(routeUrl)}" target="_blank" rel="noopener" class="popup-btn popup-btn-rwgps"><i class="fas fa-route"></i> View Route on Ride with GPS</a>` : ''}
             ${routeUrl && !isRideWithGpsUrl(routeUrl) ? `<a href="${escapeHTML(routeUrl)}" target="_blank" rel="noopener" class="popup-btn popup-btn-rwgps"><i class="fas fa-route"></i> ${escapeHTML(event.route_label || 'Route Details')}</a>` : ''}
-            <button type="button" class="btn btn-primary popup-action-btn" onclick="focusEventFromMap('${escapeHTML(eventId)}')">
-                <i class="fas fa-arrow-down"></i> View in List
+            <button type="button" class="btn btn-primary popup-action-btn" onclick="${isTourVillageEvent(event) ? 'showTourVillageEvents()' : `focusEventFromMap('${escapeHTML(eventId)}')`}">
+                <i class="fas fa-arrow-down"></i> ${isTourVillageEvent(event) ? 'Events at the Village · View in List' : 'View in List'}
             </button>
         </div>
     `;
+}
+
+function buildTourVillagePopup(events) {
+    const hub = { name: 'City of Adelaide Tour Village', location: 'Victoria Square / Tarntanyangga' };
+    return `<div class="map-popup-card">
+                <div class="map-popup-header">
+                    ${renderMapPopupLogo(hub)}
+                    ${renderTourVillageBadge(hub)}
+                    <h4 class="popup-title">${escapeHTML(hub.name)}</h4>
+                </div>
+                <div class="popup-meta">
+                    <span>Victoria Square / Tarntanyangga</span>
+                    <span>${events.length} matching ${events.length === 1 ? 'event' : 'events'}</span>
+                </div>
+                <ul class="tour-village-popup-events">${events.map((event) => `<li>${escapeHTML(event.title || 'Event')}</li>`).join('')}</ul>
+                <button type="button" class="btn btn-primary popup-action-btn" onclick="showTourVillageEvents()">
+                    <i class="fas fa-arrow-down"></i> Events at the Village · View in List
+                </button>
+            </div>`;
 }
 
 function updateScheduleMapMarkers() {
@@ -2717,14 +2774,16 @@ function updateScheduleMapMarkers() {
 
         if (coords) {
             const point = [coords.lat, coords.lng];
-            bounds.push(point);
             if (isStage) routePoints.push(point);
-            const customIcon = createMapPinIcon(window.L, event, meta, { eventId });
-            const marker = window.L.marker(point, { icon: customIcon });
-            marker.eventId = eventId;
-            marker.bindPopup(buildSchedulePopup(event, meta, eventId), getMapPopupOptions());
-            marker.on('click', () => highlightEventCard(eventId));
-            scheduleMarkersLayer.addLayer(marker);
+            if (!isTourVillageEvent(event)) {
+                bounds.push(point);
+                const customIcon = createMapPinIcon(window.L, event, meta, { eventId });
+                const marker = window.L.marker(point, { icon: customIcon });
+                marker.eventId = eventId;
+                marker.bindPopup(buildSchedulePopup(event, meta, eventId), getMapPopupOptions());
+                marker.on('click', () => highlightEventCard(eventId));
+                scheduleMarkersLayer.addLayer(marker);
+            }
         }
 
         if (isMacroView || !isStage) return;
@@ -2769,16 +2828,16 @@ function updateScheduleMapMarkers() {
             const passText = Array.isArray(cp.pass_times) && cp.pass_times.length ? `<br>Passes: ${escapeHTML(cp.pass_times.join(', '))}` : '';
             const descText = cp.description ? `<br>${escapeHTML(cp.description)}` : '';
             const cpUrl = getSafeExternalUrl(cp.url);
-            const linkRow = cpUrl || isHub
+            const linkRow = cpUrl || isHub || isTourVillageEvent(cp)
                 ? `<div class="popup-actions-row">
                         ${cpUrl ? `<a href="${escapeHTML(cpUrl)}" target="_blank" rel="noopener" class="popup-btn popup-btn-rwgps"><i class="fas fa-route"></i> ${escapeHTML(cp.url_label || 'View route')}</a>` : ''}
-                        ${isHub ? `<button type="button" class="popup-btn popup-btn-copy" onclick="focusEventFromMap('${escapeHTML(eventId)}')"><i class="fas fa-arrow-down"></i> View event</button>` : ''}
+                        ${isTourVillageEvent(cp) ? '<button type="button" class="popup-btn popup-btn-copy" onclick="showTourVillageEvents()"><i class="fas fa-arrow-down"></i> Events at the Village</button>' : isHub ? `<button type="button" class="popup-btn popup-btn-copy" onclick="focusEventFromMap('${escapeHTML(eventId)}')"><i class="fas fa-arrow-down"></i> View event</button>` : ''}
                    </div>`
                 : '';
             const popupContent = `
                 <div class="map-popup-card cp-popup-card${isHub ? ' hub-popup-card' : ''}">
                     <div class="map-popup-header">
-                        ${renderBrandLogo(cp)}
+                        ${renderMapPopupLogo(cp)}
                         ${renderTourVillageBadge(cp)}
                         ${isHub ? '<div class="popup-tag popup-tag-hub">Spectator Hub</div>' : ''}
                         <strong>${escapeHTML(name)}</strong>
@@ -2805,6 +2864,21 @@ function updateScheduleMapMarkers() {
             }).addTo(scheduleRouteLayer);
         }
     });
+
+    const villageEvents = events.filter(isTourVillageEvent);
+    const villageVenue = villageEvents.find((event) => parseCoordinates(event.coords));
+    if (villageVenue) {
+        const coords = parseCoordinates(villageVenue.coords);
+        const point = [coords.lat, coords.lng];
+        const hub = { name: 'City of Adelaide Tour Village', hub_id: 'tour-village' };
+        const icon = createMapPinIcon(window.L, hub, { bg: '#D99A2B', icon: 'fa-tents' });
+        const marker = window.L.marker(point, { icon, zIndexOffset: 1000, title: 'City of Adelaide Tour Village' });
+        marker.hubId = 'tour-village';
+        marker.eventIds = villageEvents.map((event) => String(event.id));
+        marker.bindPopup(buildTourVillagePopup(villageEvents), getMapPopupOptions());
+        scheduleMarkersLayer.addLayer(marker);
+        bounds.push(point);
+    }
 
     fitScheduleMapToBounds(bounds);
 }
@@ -3035,7 +3109,8 @@ window.panMapToEvent = async function(eventId) {
         return;
     }
 
-    if (!matchesSearchQuery(event, currentSearchQuery) || !matchesCategoryFilter(event, currentLumaFilter)) {
+    if ((currentHubFilter === 'tour-village' && !isTourVillageEvent(event))
+        || !matchesSearchQuery(event, currentSearchQuery) || !matchesCategoryFilter(event, currentLumaFilter)) {
         resetScheduleFilters();
     }
     if (event.date && currentDayFilter !== event.date) {
@@ -3061,7 +3136,7 @@ window.panMapToEvent = async function(eventId) {
         scheduleMap.once('moveend', () => {
             if (scheduleMarkersLayer) {
                 scheduleMarkersLayer.eachLayer((layer) => {
-                    if (layer.eventId === String(eventId)) {
+                    if (layer.eventId === String(eventId) || (Array.isArray(layer.eventIds) && layer.eventIds.includes(String(eventId)))) {
                         layer.openPopup();
                     }
                 });

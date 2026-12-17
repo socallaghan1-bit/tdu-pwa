@@ -45,11 +45,12 @@
             : '';
         return `<div class="map-popup-card cp-popup-card">
                     <div class="map-popup-header">
-                        ${renderBrandLogo(checkpoint)}
+                        ${renderMapPopupLogo(checkpoint)}
                         ${renderTourVillageBadge(checkpoint)}
                         ${label}<strong>${escapeHTML(checkpoint.name)}</strong>
                     </div>
                     ${times}${description}${link}
+                    ${isTourVillageEvent(checkpoint) ? '<div class="popup-actions-row"><button type="button" class="popup-btn popup-btn-copy" onclick="closeStageMap(); showTourVillageEvents()">Events at the Village</button></div>' : ''}
                 </div>`;
     }
 

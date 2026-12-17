@@ -955,11 +955,13 @@
   },
   {
     "id": "2027-opening-concert",
+    "hub_id": "tour-village",
     "title": "Tour Village Opening Concert: DJ Hot Dub Time Machine",
     "category": "Social",
     "type": "Social",
     "date": "2027-01-16",
-    "start_time": "18:00",
+    "start_time": "19:30",
+    "end_time": "21:00",
     "location": "Victoria Square / Tarntanyangga, Adelaide",
     "coords": "-34.9286,138.6000",
     "description": "A free Saturday night opening concert in the City of Adelaide Tour Village headlined by DJ Hot Dub Time Machine to launch the festival week.",
@@ -967,6 +969,63 @@
       "social",
       "music",
       "party",
+      "city"
+    ]
+  },
+  {
+    "id": "2027-tour-village-kids-zone",
+    "hub_id": "tour-village",
+    "title": "City of Adelaide Tour Village: Kids Zone",
+    "category": "Family",
+    "type": "Festival",
+    "date": "2027-01-16",
+    "end_date": "2027-01-24",
+    "start_time": "",
+    "location": "City of Adelaide Tour Village, Victoria Square / Tarntanyangga",
+    "coords": "-34.9286,138.6000",
+    "description": "Free Kids Zone at the City of Adelaide Tour Village from 16–24 January. Opening times vary across the week.",
+    "highlights": [
+      {
+        "label": "Pump track",
+        "detail": "Bring your own bike."
+      },
+      {
+        "label": "Kids Zone activities",
+        "detail": "Rumble strip, Spin the Stage & Connect Four, magnetic jersey wall, immersive photo display, and Tour Down Under craft activities."
+      }
+    ],
+    "tags": [
+      "family",
+      "kids",
+      "festival",
+      "city"
+    ]
+  },
+  {
+    "id": "2027-tour-village-bike-expo",
+    "hub_id": "tour-village",
+    "title": "City of Adelaide Tour Village: Bike Expo",
+    "category": "Social",
+    "type": "Festival",
+    "date": "2027-01-16",
+    "end_date": "2027-01-24",
+    "start_time": "",
+    "location": "City of Adelaide Tour Village, Victoria Square / Tarntanyangga",
+    "coords": "-34.9286,138.6000",
+    "description": "Explore 50+ brands across the outdoor expo and 70m air-conditioned pavilion at the City of Adelaide Tour Village from 16–24 January. Daily outdoor and indoor opening hours are not yet confirmed in this schedule.",
+    "highlights": [
+      {
+        "label": "Pinarello booth draw"
+      },
+      {
+        "label": "Tour Village highlights",
+        "detail": "Team Zone, Talking Tour, and Autograph Sessions. Session times are not yet confirmed in this schedule."
+      }
+    ],
+    "tags": [
+      "social",
+      "festival",
+      "expo",
       "city"
     ]
   },
@@ -989,10 +1048,12 @@
   },
   {
     "id": "2027-auscycling-group-rides",
+    "hub_id": "tour-village",
     "title": "Santos Tour Down Under Daily Group Rides (Hosted by AusCycling)",
     "category": "Bunchies",
     "type": "Participation Ride",
     "date": "2027-01-18",
+    "end_date": "2027-01-24",
     "start_time": "07:00",
     "location": "City of Adelaide Tour Village, Victoria Square / Tarntanyangga",
     "coords": "-34.9286,138.6000",
@@ -1457,6 +1518,7 @@
   },
   {
     "id": "2027-winspace-mood-infusion-meridian-group-ride",
+    "hub_id": "tour-village",
     "brand_logo": "icons/winspace.avif",
     "coords": "-34.9286,138.6000",
     "title": "Winspace x MOOD x Infusion Network Meridian Group Ride",

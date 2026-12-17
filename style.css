@@ -907,6 +907,37 @@ header {
     object-fit: contain;
 }
 
+.marker-pin-logo-frame--dark,
+.map-popup-header .brand-map-logo--light {
+    background: #003865;
+}
+
+.tour-village-popup-events {
+    max-height: 120px;
+    overflow-y: auto;
+    margin: 0 0 12px;
+    padding-left: 18px;
+    font-size: 0.76rem;
+    line-height: 1.5;
+}
+
+.tour-village-popup-events li + li {
+    margin-top: 5px;
+}
+
+.schedule-hub-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+    background: #FFF1CF;
+    color: #6F3C05;
+}
+
 .event-map-popup .leaflet-popup-content {
     margin: 14px 16px;
 }
