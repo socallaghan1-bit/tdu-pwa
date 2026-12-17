@@ -2034,6 +2034,24 @@
     ]
   },
   {
+    "id": "2027-litp-podcast",
+    "title": "LITP Podcast",
+    "category": "Social",
+    "type": "Social",
+    "date": "2027-01-20",
+    "start_time": "17:00",
+    "end_time": "18:00",
+    "location": "63 Light Square, Adelaide, SA",
+    "coords": "-34.9255,138.5943",
+    "brand_logo": "icons/LITP-WEBGRAPHICS-BUTTONS12.webp",
+    "description": "Life in the Peloton Podcast.",
+    "tags": [
+      "social",
+      "podcast",
+      "city"
+    ]
+  },
+  {
     "id": "2027-specialized-tarmac-sl9-test-ride",
     "title": "ADL2027 | Test Ride Tarmac SL9",
     "subtitle": "Specialized Australia",
